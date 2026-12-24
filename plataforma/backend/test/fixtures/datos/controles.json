@@ -1,0 +1,394 @@
+{
+ "anio": 2025,
+ "meses": [
+  "2025-01",
+  "2025-02"
+ ],
+ "version_controles": 1,
+ "ventas_mensual": {
+  "01": {
+   "crudo": 2874,
+   "limpias": 2842,
+   "unidades": 5590,
+   "monto": 16171962
+  },
+  "02": {
+   "crudo": 1229,
+   "limpias": 1215,
+   "unidades": 2343,
+   "monto": 6695942
+  }
+ },
+ "perfil_ventas_enero": {
+  "filas": 2874,
+  "lineas_distintas": 2867,
+  "nulos_producto": 7,
+  "nulos_cantidad": 7,
+  "nulos_precio": 5,
+  "fecha_dd_mm_aaaa": 5,
+  "precio_con_simbolo": 3,
+  "sku_fuera_catalogo": 3,
+  "cantidad_cero_o_negativa": 3,
+  "tienda_inconsistente": 3
+ },
+ "pasos_enero": [
+  [
+   "Filas de entrada",
+   2874
+  ],
+  [
+   "Tras eliminar filas duplicadas",
+   2867
+  ],
+  [
+   "Tras quitar filas sin producto, cantidad o precio",
+   2848
+  ],
+  [
+   "Tras quitar cantidades en cero o negativas",
+   2845
+  ],
+  [
+   "Tras quitar productos fuera del catálogo",
+   2842
+  ]
+ ],
+ "enero_final": {
+  "filas": 2842,
+  "lineas_distintas": 2842,
+  "tiendas": [
+   "T01",
+   "T02",
+   "T03"
+  ],
+  "fecha_min": "2025-01-01 10:32:09",
+  "fecha_max": "2025-01-31 21:57:25"
+ },
+ "inventario_mensual": {
+  "01": {
+   "crudo": 4195,
+   "limpias": 4160
+  },
+  "02": {
+   "crudo": 1895,
+   "limpias": 1878
+  }
+ },
+ "total_limpio": {
+  "filas": 4057,
+  "unidades": 7933,
+  "monto": 22867905
+ },
+ "top10_unidades": [
+  [
+   "SKU-00040",
+   "Limpiapisos Pehuén 1,5 L",
+   "Aseo del hogar",
+   662,
+   1184980
+  ],
+  [
+   "SKU-00010",
+   "Agua mineral Tierra Austral 350 ml",
+   "Bebidas",
+   600,
+   324530
+  ],
+  [
+   "SKU-00034",
+   "Papilla de frutas Don Aurelio pack 4",
+   "Bebé",
+   569,
+   1398800
+  ],
+  [
+   "SKU-00005",
+   "Sal de mesa Pehuén 900 g",
+   "Abarrotes",
+   546,
+   376740
+  ],
+  [
+   "SKU-00054",
+   "Agua con gas Canelo 350 ml",
+   "Bebidas",
+   501,
+   268952
+  ],
+  [
+   "SKU-00020",
+   "Fideos spaghetti Radal 1 kg",
+   "Abarrotes",
+   413,
+   615370
+  ],
+  [
+   "SKU-00036",
+   "Manzana Quillay bandeja 1 kg",
+   "Frutas y verduras",
+   376,
+   936240
+  ],
+  [
+   "SKU-00048",
+   "Nuggets de pollo Tierra Austral 900 g",
+   "Congelados",
+   334,
+   2535060
+  ],
+  [
+   "SKU-00030",
+   "Porotos Chacay 500 g",
+   "Abarrotes",
+   313,
+   560270
+  ],
+  [
+   "SKU-00015",
+   "Alfajor Andina unidad",
+   "Snacks y dulces",
+   295,
+   329630
+  ]
+ ],
+ "bottom10_unidades": [
+  [
+   "SKU-00002",
+   "Pan hallulla Maitén 900 g",
+   "Panadería",
+   4,
+   11960
+  ],
+  [
+   "SKU-00021",
+   "Carne molida Boldo bandeja 500 g",
+   "Carnes y aves",
+   4,
+   20862
+  ],
+  [
+   "SKU-00044",
+   "Fideos spaghetti Canelo 400 g",
+   "Abarrotes",
+   6,
+   4740
+  ],
+  [
+   "SKU-00052",
+   "Ampolleta LED Araucaria unidad",
+   "Hogar y electro menor",
+   6,
+   12264
+  ],
+  [
+   "SKU-00059",
+   "Alimento gato adulto Peumo 10 kg",
+   "Mascotas",
+   8,
+   211120
+  ],
+  [
+   "SKU-00006",
+   "Leche en polvo Andina 400 g",
+   "Desayuno",
+   10,
+   43900
+  ],
+  [
+   "SKU-00055",
+   "Mermelada de frutilla Coirón 200 g",
+   "Desayuno",
+   12,
+   11880
+  ],
+  [
+   "SKU-00003",
+   "Espumante Alerce 750 ml",
+   "Cervezas y vinos",
+   13,
+   106470
+  ],
+  [
+   "SKU-00009",
+   "Helado de vainilla Rapel 2 L",
+   "Congelados",
+   13,
+   85670
+  ],
+  [
+   "SKU-00013",
+   "Aceite de maravilla Nativa 1 L",
+   "Aceites y condimentos",
+   14,
+   41789
+  ]
+ ],
+ "productos_sin_ventas": 1,
+ "top5_categorias_monto": [
+  [
+   "Mascotas",
+   337,
+   3522530
+  ],
+  [
+   "Congelados",
+   369,
+   2671110
+  ],
+  [
+   "Bebé",
+   689,
+   1882058
+  ],
+  [
+   "Cuidado personal",
+   482,
+   1874380
+  ],
+  [
+   "Abarrotes",
+   1480,
+   1777300
+  ]
+ ],
+ "por_mes": [
+  [
+   "2025-01",
+   2842,
+   5590
+  ],
+  [
+   "2025-02",
+   1215,
+   2343
+  ]
+ ],
+ "quiebre_global": {
+  "dias_en_cero": 463,
+  "registros": 6038,
+  "tasa_pct": 7.67
+ },
+ "quiebre_por_tienda_top3": [
+  [
+   "T01",
+   11.48
+  ],
+  [
+   "T02",
+   7.65
+  ],
+  [
+   "T03",
+   5.03
+  ]
+ ],
+ "productos_quiebre_recurrente": 9,
+ "resenas": {
+  "total": 60
+ },
+ "enero_tiendas": [
+  [
+   "T01",
+   1067,
+   2268
+  ],
+  [
+   "T02",
+   765,
+   1441
+  ],
+  [
+   "T03",
+   1010,
+   1881
+  ]
+ ],
+ "enero_top5": [
+  [
+   "SKU-00040",
+   "Limpiapisos Pehuén 1,5 L",
+   "Aseo del hogar",
+   473
+  ],
+  [
+   "SKU-00010",
+   "Agua mineral Tierra Austral 350 ml",
+   "Bebidas",
+   447
+  ],
+  [
+   "SKU-00034",
+   "Papilla de frutas Don Aurelio pack 4",
+   "Bebé",
+   408
+  ],
+  [
+   "SKU-00005",
+   "Sal de mesa Pehuén 900 g",
+   "Abarrotes",
+   373
+  ],
+  [
+   "SKU-00054",
+   "Agua con gas Canelo 350 ml",
+   "Bebidas",
+   348
+  ]
+ ],
+ "enero_bottom5": [
+  [
+   "SKU-00021",
+   "Carne molida Boldo bandeja 500 g",
+   "Carnes y aves",
+   2
+  ],
+  [
+   "SKU-00002",
+   "Pan hallulla Maitén 900 g",
+   "Panadería",
+   3
+  ],
+  [
+   "SKU-00052",
+   "Ampolleta LED Araucaria unidad",
+   "Hogar y electro menor",
+   4
+  ],
+  [
+   "SKU-00044",
+   "Fideos spaghetti Canelo 400 g",
+   "Abarrotes",
+   5
+  ],
+  [
+   "SKU-00059",
+   "Alimento gato adulto Peumo 10 kg",
+   "Mascotas",
+   5
+  ]
+ ],
+ "enero_categorias": [
+  [
+   "Mascotas",
+   243,
+   2528370
+  ],
+  [
+   "Congelados",
+   256,
+   1854540
+  ],
+  [
+   "Cuidado personal",
+   347,
+   1370630
+  ]
+ ],
+ "enero_productos_con_venta": 58,
+ "catalogo": {
+  "productos": 59,
+  "primero": "SKU-00001",
+  "ultimo": "SKU-00059"
+ },
+ "defectos_enero_generador": {}
+}

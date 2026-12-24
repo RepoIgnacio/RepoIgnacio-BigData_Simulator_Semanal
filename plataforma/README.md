@@ -1,6 +1,6 @@
 # Centro de datos Asignatura Big Data (BIY7131)
 Aplicación web que entrega a los estudiantes los datos de las actividades prácticas de **procesamiento batch** y **procesamiento streaming** en AWS Academy Learner Lab. Las dos actividades usan **un solo caso**: Cordillera Retail, una cadena con ocho tiendas y un canal online. Primero analizan sus archivos mensuales de ventas e inventario (batch) y después sus eventos en tiempo real (streaming). Los estudiantes obtienen los datos aquí, sin depender de APIs ni recursos públicos, y continúan con sus propios servicios de AWS.
-- **Batch:** cuatro meses (enero a abril de 2025) de ventas del punto de venta, inventario diario y reseñas, más las tablas maestras (productos, tiendas, proveedores, clientes y parámetros de stock). Los archivos se exportan tal como los entregan los sistemas de origen, con defectos de calidad a propósito. Marzo llega con el último registro cortado y abril viene en formato antiguo (`;` y encabezados en mayúsculas).
+- **Batch:** cuatro meses (enero a abril del último año cerrado) de ventas del punto de venta, inventario diario y reseñas, más las tablas maestras (productos, tiendas, proveedores, clientes y parámetros de stock). Los archivos se exportan tal como los entregan los sistemas de origen, con defectos de calidad a propósito. Marzo llega con el último registro cortado y abril viene en formato antiguo (`;` y encabezados en mayúsculas).
 - **Streaming:** eventos `venta_pos` y `movimiento_inventario` de las mismas tiendas y productos. Simulador con escenarios normal y promoción, opción de defectos, CRUD de eventos, feed para el productor de CloudShell y publicación opcional en Kinesis Data Streams.
 - **Bloqueo de streaming:** al levantar el entorno solo está habilitado batch. Streaming se desbloquea con un **código firmado por el docente** (ver [`unlockingStreaming`](unlockingStreaming/README.md)). La clave de acceso (CRUD y exportaciones) es otra cosa y la define el estudiante al crear la pila.
 - **Superset:** no está en la pila. Los estudiantes lo despliegan en la actividad de visualización (carpeta [`superset/`](superset/)).
@@ -18,6 +18,9 @@ Todo corre en **una EC2** con Docker Compose, en la VPC por defecto del laborato
 | `db` | PostgreSQL 16. Guarda los datos fuente y las vistas |
 | `backend` | API, carga inicial, exportaciones CSV y Parquet, simulador de eventos, publicación en Kinesis |
 | `frontend` | nginx con las tres páginas y proxy hacia `/api` |
+
+## El año de los datos
+El histórico batch corresponde al **último año cerrado** (el año anterior al de hoy) y se calcula solo al crear el entorno. Se puede fijar con el parámetro `AnioDatos` de la plantilla o con `ANIO_DATOS` en `.env`. El streaming usa siempre la fecha real. La página batch incluye **Valores de control de tu entorno** (`GET /api/batch/controles`): las cifras que el estudiante debe obtener, calculadas sobre sus propios datos.
 
 ## Páginas
 1. **Centro de datos Asignatura Big Data** (`index.html`): bienvenida, estado del entorno y acceso a las dos actividades.

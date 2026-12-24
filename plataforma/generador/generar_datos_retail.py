@@ -794,7 +794,9 @@ def main():
     ap.add_argument("--preset", choices=list(PRESETS), default="estandar")
     ap.add_argument("--salida", default="../salida/estandar")
     ap.add_argument("--semilla", type=int, default=20250101)
-    ap.add_argument("--fecha-inicio", default="2025-01-01")
+    ap.add_argument("--anio", type=int, default=int(os.environ["ANIO_DATOS"]) if os.environ.get("ANIO_DATOS") else None,
+                    help="año de los datos (por defecto, el último año cerrado: el año anterior al actual)")
+    ap.add_argument("--fecha-inicio", default=None, help="sobrescribe el 1 de enero del año de los datos")
     ap.add_argument("--dias", type=int, default=None, help="sobrescribe los días del preset")
     ap.add_argument("--tasa-defectos", type=float, default=0.012, help="fracción base de filas con defectos")
     ap.add_argument("--sin-defectos", action="store_true", help="datos limpios (útil para pruebas)")
@@ -805,8 +807,12 @@ def main():
     cfg = dict(PRESETS[args.preset])
     if args.dias:
         cfg["dias"] = args.dias
+    anio = args.anio or (date.today().year - 1)
+    fecha_ini = date.fromisoformat(args.fecha_inicio) if args.fecha_inicio else date(anio, 1, 1)
+    anio = fecha_ini.year
+    # El catálogo (productos, proveedores, tiendas y clientes) se genera siempre con la misma semilla: los nombres no
+    # cambian de un año a otro. Las ventas, el inventario y las reseñas dependen del año.
     rng = np.random.default_rng(args.semilla)
-    fecha_ini = date.fromisoformat(args.fecha_inicio)
     D = cfg["dias"]
     fechas = [fecha_ini + timedelta(days=i) for i in range(D)]
     out = Path(args.salida)
@@ -820,6 +826,8 @@ def main():
     tiendas, f_tienda, ncajas = generar_tiendas(rng, cfg["n_tiendas"], fecha_ini)
     clientes = generar_clientes(rng, cfg["n_clientes"], fecha_ini)
 
+    if anio != 2025:  # 2025 es el año de referencia: conserva la secuencia original de números aleatorios
+        rng = np.random.default_rng([args.semilla, anio])
     print("[2/6] Simulación de demanda, stock y reposición")
     sim = simular(rng, cfg, prod, dem_cat, prov, prov_de_prod, tiendas, f_tienda, fechas)
     print(f"      pares tienda-producto: {sim['P']:,}  | unidades vendidas: {int(sim['vend'].sum()):,}")
@@ -937,7 +945,7 @@ def main():
             ["id_producto", "nombre_producto", "stock_promedio_total", "dias_inventario", "unidades_merma"]]) + "\n")
 
     print("[5/6] Metadatos")
-    meta = dict(version_generador=VERSION, preset=args.preset, parametros=cfg, semilla=args.semilla,
+    meta = dict(version_generador=VERSION, preset=args.preset, parametros=cfg, semilla=args.semilla, anio=anio,
                 fecha_inicio=fechas[0].isoformat(), fecha_fin=fechas[-1].isoformat(), dias=D,
                 sin_defectos=bool(args.sin_defectos), tasa_defectos=args.tasa_defectos,
                 filas=dict(tot, productos=len(prod), tiendas=len(tiendas), clientes=len(clientes),
@@ -945,7 +953,10 @@ def main():
                 segundos=round(time.time() - t0, 1))
     with open(out / "docente" / "metadatos_generacion.json", "w", encoding="utf-8") as fh:
         json.dump(meta, fh, ensure_ascii=False, indent=2)
-    print(f"[6/6] Listo en {meta['segundos']} s. Filas: {tot}")
+    print("[6/6] Valores de control")
+    from controles_retail import escribir as escribir_controles
+    escribir_controles(out, anio)
+    print(f"      Listo en {round(time.time() - t0, 1)} s. Año de los datos: {anio}. Filas: {tot}")
 
 
 if __name__ == "__main__":

@@ -174,4 +174,4 @@ async function exportarEventos({ pool, almacen }, { formato }) {
   return { ...reg, key, rechazados: r.rowCount - lineas.length };
 }
 
-module.exports = { CARPETAS_RAIZ, MAESTROS, exportarBatch, exportarEventos, contenidoFuente, CORTE_TRUNCADO };
+module.exports = { CARPETAS_RAIZ, MAESTROS, exportarBatch, exportarEventos, exportarArchivoFuente, contenidoFuente, CORTE_TRUNCADO };

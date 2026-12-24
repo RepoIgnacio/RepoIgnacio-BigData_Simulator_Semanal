@@ -133,8 +133,66 @@
     await refrescar();
   }));
 
+  // ------------------------------------------------------------------ valores de control del entorno
+  function tablaControl(cabecera, filas, derecha) {
+    const alinear = (i) => (derecha && derecha.includes(i) ? { class: 'der' } : null);
+    return el('div', { class: 'tabla-wrap libre' }, el('table', null,
+      el('thead', null, el('tr', null, ...cabecera.map((c, i) => el('th', alinear(i), c)))),
+      el('tbody', null, ...filas.map((f) => el('tr', null, ...f.map((v, i) => el('td', alinear(i), typeof v === 'number' ? fmtNum(v) : String(v))))))));
+  }
+  function bloqueControl(titulo, ayuda, ...contenido) {
+    return el('details', { class: 'control' }, el('summary', { texto: titulo }), ayuda ? el('p', { class: 'pequeno', texto: ayuda }) : null, ...contenido);
+  }
+  async function cargarControles() {
+    const cont = $('#ctl-contenido');
+    let c;
+    try {
+      c = await api('/batch/controles');
+    } catch (err) {
+      cont.replaceChildren(el('p', { class: 'pequeno', texto: 'Los valores de control no están disponibles en este entorno.' }));
+      return;
+    }
+    document.querySelectorAll('.anio-datos').forEach((n) => { n.textContent = String(c.anio); });
+    const mm = c.meses.map((m) => m.slice(-2));
+    const perfil = c.perfil_ventas_enero;
+    const etiquetasPerfil = [
+      ['Filas del archivo', perfil.filas], ['Líneas de venta distintas (id_linea)', perfil.lineas_distintas],
+      ['Sin producto (id_producto)', perfil.nulos_producto], ['Sin cantidad', perfil.nulos_cantidad], ['Sin precio', perfil.nulos_precio],
+      ['Fecha escrita dd/mm/aaaa', perfil.fecha_dd_mm_aaaa], ['Precio escrito con $', perfil.precio_con_simbolo],
+      ['Producto fuera del catálogo (SKU-9…)', perfil.sku_fuera_catalogo], ['Cantidad cero o negativa', perfil.cantidad_cero_o_negativa],
+      ['Código de tienda inconsistente', perfil.tienda_inconsistente]];
+    const q = c.quiebre_global;
+    cont.replaceChildren(
+      bloqueControl('1. Archivos que exporta tu Centro de datos', 'Tamaño en bytes y cantidad de líneas (como las cuenta wc -l) de cada archivo exportado. Marzo sale cortado y abril con punto y coma, por eso sus tamaños son los de lo que recibes.',
+        tablaControl(['Archivo', 'Bytes', 'Líneas'], Object.entries(c.archivos).map(([n, v]) => [n, v.bytes, v.lineas]), [1, 2])),
+      bloqueControl(`2. Calidad del archivo de ventas de enero (${c.meses[0]}), antes de limpiar`, 'Lo que encuentras en el archivo recibido, sin corregir.',
+        tablaControl(['Dato', 'Valor'], etiquetasPerfil, [1])),
+      bloqueControl('3. Enero paso a paso', 'Filas que quedan después de cada regla de limpieza (guía de transformación y calidad).',
+        tablaControl(['Paso', 'Filas'], c.pasos_enero, [1]),
+        el('p', { class: 'pequeno', texto: `Resultado final: ${fmtNum(c.enero_final.filas)} filas, ${c.enero_final.tiendas.length} tiendas (${c.enero_final.tiendas[0]} a ${c.enero_final.tiendas[c.enero_final.tiendas.length - 1]}), fechas del ${c.enero_final.fecha_min.slice(0, 10)} al ${c.enero_final.fecha_max.slice(0, 10)}.` })),
+      bloqueControl('4. Los meses, antes y después de limpiar', 'Ventas e inventario por mes. «Crudas» es lo que llega en el archivo y «limpias» lo que queda al aplicar las reglas.',
+        tablaControl(['Mes', 'Ventas crudas', 'Ventas limpias', 'Unidades', 'Inventario crudo', 'Inventario limpio'],
+          mm.map((m, i) => [c.meses[i], c.ventas_mensual[m].crudo, c.ventas_mensual[m].limpias, c.ventas_mensual[m].unidades, c.inventario_mensual[m].crudo, c.inventario_mensual[m].limpias]), [1, 2, 3, 4, 5]),
+        el('p', { class: 'pequeno', texto: `Total limpio: ${fmtNum(c.total_limpio.filas)} líneas de venta, ${fmtNum(c.total_limpio.unidades)} unidades y $${fmtNum(c.total_limpio.monto)} en ventas.` })),
+      bloqueControl('5. Resultados de negocio del lote limpio', 'Lo que responden las consultas de la actividad integradora.',
+        tablaControl(['Indicador', 'Valor'], [
+          ['Registros de inventario con stock cero (quiebre)', q.dias_en_cero], ['Registros de inventario limpios', q.registros], ['Tasa de quiebre global (%)', String(q.tasa_pct).replace('.', ',')],
+          ['Tiendas con más quiebre (%)', c.quiebre_por_tienda_top3.map(([t, v]) => `${t} ${String(v).replace('.', ',')}`).join(' · ')],
+          ['Productos con quiebre en más del 15 % de sus registros', c.productos_quiebre_recurrente],
+          ['Productos sin ninguna venta en el período', c.productos_sin_ventas], ['Reseñas', c.resenas.total]], [1]),
+        el('h4', { texto: 'Los 10 productos más vendidos' }), tablaControl(['Producto', 'Nombre', 'Categoría', 'Unidades'], c.top10_unidades.map((r) => r.slice(0, 4)), [3]),
+        el('h4', { texto: 'Los 10 productos menos vendidos (entre los que vendieron)' }), tablaControl(['Producto', 'Nombre', 'Categoría', 'Unidades'], c.bottom10_unidades.map((r) => r.slice(0, 4)), [3]),
+        el('h4', { texto: 'Las 5 categorías con más monto' }), tablaControl(['Categoría', 'Unidades', 'Monto ($)'], c.top5_categorias_monto, [1, 2])),
+      bloqueControl(`6. Enero (${c.meses[0]}) para las actividades de data lake y visualización`, 'Valores sobre las ventas limpias de enero.',
+        el('h4', { texto: 'Por tienda' }), tablaControl(['Tienda', 'Líneas', 'Unidades'], c.enero_tiendas, [1, 2]),
+        el('h4', { texto: 'Los 5 productos más vendidos' }), tablaControl(['Producto', 'Nombre', 'Categoría', 'Unidades'], c.enero_top5, [3]),
+        el('h4', { texto: 'Los 5 productos menos vendidos' }), tablaControl(['Producto', 'Nombre', 'Categoría', 'Unidades'], c.enero_bottom5, [3]),
+        el('h4', { texto: 'Las 3 categorías con más monto' }), tablaControl(['Categoría', 'Unidades', 'Monto ($)'], c.enero_categorias, [1, 2]),
+        el('p', { class: 'pequeno', texto: `Productos del catálogo con alguna venta en enero: ${fmtNum(c.enero_productos_con_venta)} de ${fmtNum(c.catalogo.productos)}.` })));
+  }
   pintarSelector();
   seccionSuperset($('#bloque-superset'));
   cargarCatalogo().catch(() => {});
+  cargarControles();
   refrescar();
 })();

@@ -2,6 +2,7 @@
 const express = require('express');
 const { asyncHandler } = require('../errors');
 const { CARPETAS_RAIZ } = require('../services/exportaciones');
+const controles = require('../services/controles');
 
 module.exports = function rutasSistema({ pool, config, almacen, requerirClave, fases }) {
   const r = express.Router();
@@ -20,6 +21,7 @@ module.exports = function rutasSistema({ pool, config, almacen, requerirClave, f
       kinesisPorDefecto: config.kinesisStreamDefault,
       claveConfigurada: !!config.apiKey,
       plataforma: config.plataforma,
+      anioDatos: controles.anioDatos(config),
     });
   });
 

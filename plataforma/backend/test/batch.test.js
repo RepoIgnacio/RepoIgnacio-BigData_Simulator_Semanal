@@ -203,3 +203,28 @@ test('la semilla es idempotente: reiniciar no duplica datos', async () => {
   assert.equal(res.json.ventas, 2874 + 1229);
   assert.equal(res.json.productos, 59);
 });
+
+test('valores de control: los tamaños coinciden con los archivos que realmente se exportan', async () => {
+  const c = await t.llamar('GET', '/batch/controles', { clave: '' });
+  assert.equal(c.status, 200);
+  assert.equal(c.json.anio, 2025);
+  assert.deepEqual(c.json.meses, ['2025-01', '2025-02']);
+  assert.ok(c.json.pasos_enero.length === 5 && c.json.total_limpio.filas > 0);
+  assert.equal((await t.llamar('GET', '/sistema/info', { clave: '' })).json.anioDatos, 2025);
+  // se exporta todo el lote y se comparan bytes y saltos de línea con lo informado
+  const ex = await t.llamar('POST', '/batch/exportar', { cuerpo: { dataset: 'todo', formato: 'csv' } });
+  assert.equal(ex.status, 201);
+  let comparados = 0;
+  for (const [nombre, v] of Object.entries(c.json.archivos)) {
+    const obj = [...t.almacen.objetos.entries()].find(([k]) => k.endsWith('/' + nombre));
+    assert.ok(obj, `no se exportó ${nombre}`);
+    const cuerpo = obj[1].cuerpo;
+    assert.equal(v.bytes, cuerpo.length, `bytes de ${nombre}`);
+    assert.equal(v.lineas, [...cuerpo].filter((b) => b === 10).length, `líneas de ${nombre}`);
+    comparados++;
+  }
+  assert.equal(comparados, 6); // 2 de ventas, 2 de inventario y 2 de reseñas
+  // el archivo truncado (febrero) no termina en salto de línea; el de enero sí
+  const feb = [...t.almacen.objetos.entries()].find(([k]) => k.endsWith('ventas_2025-02.csv'))[1].cuerpo;
+  assert.notEqual(feb[feb.length - 1], 10);
+});

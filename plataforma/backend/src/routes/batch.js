@@ -4,13 +4,14 @@ const { AppError, asyncHandler } = require('../errors');
 const { validarVentaAgregada, validarResena } = require('../validators');
 const repos = require('../services/repos');
 const exportaciones = require('../services/exportaciones');
+const controles = require('../services/controles');
 
 function limite(valor) {
   const n = parseInt(valor, 10);
   return Number.isFinite(n) ? Math.min(100, Math.max(1, n)) : 10;
 }
 
-module.exports = function rutasBatch({ pool, almacen, requerirClave }) {
+module.exports = function rutasBatch({ pool, config, almacen, requerirClave }) {
   const r = express.Router();
 
   r.get('/batch/resumen', asyncHandler(async (req, res) => {
@@ -27,6 +28,10 @@ module.exports = function rutasBatch({ pool, almacen, requerirClave }) {
     res.json({ tiendas: t.rows, productos: p.rows });
   }));
 
+  // Valores de control del entorno: lo que el estudiante debe obtener al seguir las guías con los datos de su año
+  r.get('/batch/controles', asyncHandler(async (req, res) => {
+    res.json(await controles.obtener({ pool, config }));
+  }));
   r.get('/batch/archivos', asyncHandler(async (req, res) => {
     res.json(await repos.archivos(pool));
   }));

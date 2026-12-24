@@ -214,3 +214,10 @@ footer.pie { max-width: 1180px; margin: 0 auto; padding: 0 24px 30px; font-size:
 @media (max-width: 560px) { .portada p { text-align: left; hyphens: manual; } }
 .portada p.nota-caso { background: rgba(255, 196, 39, 0.14); border-left: 4px solid var(--amarillo); border-radius: 6px; padding: 12px 16px; color: #fff; font-size: 1rem; margin-top: 16px; text-align: left; }
 .portada p.nota-caso strong { color: var(--amarillo); }
+details.control { border: 1px solid var(--borde); border-radius: 8px; margin: 10px 0; background: #fff; }
+details.control > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--azul); }
+details.control[open] > summary { border-bottom: 1px solid var(--borde); }
+details.control > :not(summary) { margin-left: 14px; margin-right: 14px; }
+details.control > .tabla-wrap { margin-top: 10px; margin-bottom: 12px; }
+details.control h4 { margin: 14px 14px 6px; color: var(--azul); }
+th.der, td.der { text-align: right; font-variant-numeric: tabular-nums; }

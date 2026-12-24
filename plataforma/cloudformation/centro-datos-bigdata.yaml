@@ -12,7 +12,7 @@ Metadata:
       - Label: { default: Instancia }
         Parameters: [TipoInstancia, UsarIPElastica, NombreParDeClaves, AbrirSSH]
       - Label: { default: Aplicación }
-        Parameters: [FlujoKinesis, RepositorioGit, RamaGit, CarpetaApp]
+        Parameters: [FlujoKinesis, AnioDatos, RepositorioGit, RamaGit, CarpetaApp]
       - Label: { default: Avanzado }
         Parameters: [ImagenAmi]
 
@@ -60,6 +60,12 @@ Parameters:
     Default: https://github.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal.git
     AllowedPattern: 'https://[A-Za-z0-9._/-]+\.git'
     Description: Repositorio público con el código de la aplicación.
+  AnioDatos:
+    Type: String
+    Default: auto
+    AllowedPattern: 'auto|20[0-9]{2}'
+    ConstraintDescription: Escribe auto o un año de cuatro cifras, por ejemplo 2026.
+    Description: Año del histórico batch (enero a abril). Con auto se usa el último año cerrado, es decir el año anterior al de hoy. Déjalo en auto salvo que tu docente indique otro.
   CarpetaApp:
     Type: String
     Default: plataforma
@@ -173,6 +179,8 @@ Resources:
           git clone --depth 1 --branch ${RamaGit} ${RepositorioGit} /opt/centro-datos || fallo
           cd /opt/centro-datos/${CarpetaApp}
 
+          ANIO_DATOS_PARAM="${AnioDatos}"
+          if [ "$ANIO_DATOS_PARAM" = "auto" ]; then ANIO_DATOS_PARAM=""; fi
           cat > .env <<EOF
           POSTGRES_PASSWORD=$(openssl rand -hex 16)
           SUPERSET_RO_PASSWORD=$(openssl rand -hex 12)
@@ -180,6 +188,7 @@ Resources:
           BUCKET_NAME=${Bucket}
           AWS_REGION=${AWS::Region}
           KINESIS_STREAM=${FlujoKinesis}
+          ANIO_DATOS=$ANIO_DATOS_PARAM
           EOF
           chmod 600 .env
 

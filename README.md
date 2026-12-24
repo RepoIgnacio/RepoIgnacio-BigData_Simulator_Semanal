@@ -7,7 +7,7 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 
 | Procesamiento | Qué te entrega | Qué haces con ello |
 |---|---|---|
-| **Batch** | Cuatro meses de ventas, inventario y reseñas, más productos, tiendas, proveedores, clientes y parámetros de stock. Los archivos llegan con los defectos de un sistema real | Los exportas a tu bucket de S3 y los llevas por ingesta, limpieza, data lake y visualización |
+| **Batch** | Cuatro meses (enero a abril del último año cerrado, que se calcula solo al crear tu entorno) de ventas, inventario y reseñas, más productos, tiendas, proveedores, clientes y parámetros de stock. Los archivos llegan con los defectos de un sistema real | Los exportas a tu bucket de S3 y los llevas por ingesta, limpieza, data lake y visualización |
 | **Streaming** | Eventos de venta y de movimiento de inventario, generados en vivo | Los envías a Kinesis, los validas con Lambda, los guardas con Firehose y los cruzas con el batch |
 
 > Las **evaluaciones parciales** usan **otro caso, en otra plataforma distinta**. Esta es solo para las actividades semanales.
@@ -28,7 +28,7 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 Se crea una instancia EC2, un bucket de S3 **propio** (el de tu plataforma semanal), un grupo de seguridad y una IP elástica. Todo en tu cuenta. Los pasos detallados están en la guía *0 Despliegue* que entrega tu docente.
 
 ## Cómo se usa
-**Procesamiento batch.** Entra a *Actividad procesamiento batch*. Revisa los últimos 10 registros, pulsa **Exportar todo el lote** y los archivos quedan en tu bucket, en `export_batch/`. También puedes agregar ventas o reseñas propias. Desde ahí sigues con las guías de la experiencia 2.
+**Procesamiento batch.** Entra a *Actividad procesamiento batch*. Revisa los últimos 10 registros, pulsa **Exportar todo el lote** y los archivos quedan en tu bucket, en `export_batch/`. También puedes agregar ventas o reseñas propias. Más abajo, en **Valores de control de tu entorno**, están las cifras que debes obtener en cada actividad con tus datos: úsalas para comprobar tu trabajo. Desde ahí sigues con las guías de la experiencia 2.
 
 **Procesamiento streaming.** Al comenzar la experiencia 3, tu docente te entrega un **código de desbloqueo**. Escríbelo en la página *Actividad procesamiento streaming* (con tu clave de acceso). Después enciende el simulador, ve los eventos en vivo, créalos, edítalos o elimínalos, y envíalos a Kinesis con el productor de CloudShell. Los archivos exportados quedan en `export_streaming/`.
 

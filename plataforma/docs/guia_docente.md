@@ -1,31 +1,44 @@
 # Guía del docente
 ## Qué entrega el Centro de datos
-Un solo caso, Cordillera Retail, con datos sintéticos y deterministas (misma semilla, mismos archivos en cada despliegue). El contenedor `generador` los crea una vez en el volumen `/datos` y el backend los carga en PostgreSQL.
+Un solo caso, Cordillera Retail, con datos sintéticos y deterministas: para un mismo año, todos los estudiantes reciben exactamente los mismos archivos. El contenedor `generador` los crea una vez en el volumen `/datos` y el backend los carga en PostgreSQL.
+
 | Dato | Cantidad (preajuste `curso`) |
 |---|---|
 | Productos / tiendas / clientes | 1.000 (SKU-00001 a SKU-01000) / 9 (T01 a T09, T09 es el canal online) / 5.000 |
-| Ventas (líneas) | 477.384 crudas, enero a abril de 2025 |
-| Inventario diario | 721.727 registros crudos |
-| Reseñas | 1.903 (466 mencionan stock) |
+| Histórico batch | Enero a abril del **año de los datos** (cuatro meses) |
+| Ventas, inventario y reseñas | Unas 470 mil líneas de venta, 720 mil registros de inventario y 1.900 reseñas (varían levemente por año) |
 | Parámetros de stock | 6.000 combinaciones tienda-producto |
+
 Los clientes contienen datos personales sintéticos (RUT, nombre, correo, teléfono). No son personas reales.
-## Defectos que traen los archivos
-Ventas: líneas repetidas, producto, cantidad o precio vacíos, fechas dd/mm/aaaa, precios `$1.990`, SKU fuera del catálogo (`SKU-9xxxx`), cantidades cero o negativas y códigos de tienda `T1` o `t01`. Inventario: stock vacío o negativo, SKU fuera de catálogo, repetidos y fechas dd-mm-aaaa. Marzo de ventas llega con el último registro cortado a 17 caracteres. Abril de ventas llega con `;` y encabezados en mayúsculas.
-Los defectos de enero se resumen en las guías 2.1.2 y 2.2.2. El detalle exacto (con filas) está en `/datos/docente/defectos_inyectados.csv`.
+
+## El año de los datos
+- **Automático.** Al crear el entorno, el generador toma el **último año cerrado**: el año anterior al de la fecha del servidor. Una instancia creada en 2027 trabaja con datos de 2026.
+- **Mismo año, mismos datos.** La semilla depende del año. El catálogo (productos, proveedores, tiendas y clientes) es siempre el mismo; cambian las ventas, el inventario y las reseñas.
+- **Fijar un año.** La plantilla tiene el parámetro `AnioDatos` (`auto` por defecto). Con un año, por ejemplo `2025`, se repite ese histórico. En local, la variable `ANIO_DATOS` del `.env` hace lo mismo.
+- **Streaming** no depende del año: los eventos salen con la fecha real del momento.
+- La web muestra el año en la página batch, y las guías declaran con qué año se prepararon.
+
 ## Soluciones y valores de control
+Las cifras que el estudiante debe obtener (filas tras cada regla de limpieza, productos más y menos vendidos, quiebres, tamaños de archivo) **dependen del año**, así que no están escritas a mano:
+- El generador las calcula al crear los datos (`/datos/controles.json`) con las mismas reglas que enseñan las guías.
+- El backend las sirve en `GET /api/batch/controles`, midiendo los tamaños sobre los archivos que realmente exporta.
+- La página batch las muestra en **Valores de control de tu entorno**. Es la fuente de verdad del estudiante.
+
 ```bash
-docker compose exec backend cat /datos/docente/solucionario_resumen.md
-docker compose exec backend ls /datos/docente
+docker compose exec backend cat /datos/docente/solucionario_resumen.md   # solucionario sobre datos sin defectos
+docker compose exec backend cat /datos/controles.json                   # valores de control
 ```
-Valores que usan las guías (datos originales, sin agregar registros desde la página):
-| Mes | Ventas crudas | Ventas limpias | Inventario crudo | Inventario limpio |
-|---|---|---|---|---|
-| Enero | 125.694 | 124.270 | 186.446 | 184.887 |
-| Febrero | 112.495 | 111.225 | 168.403 | 166.994 |
-| Marzo | 121.878 | 120.495 | 186.446 | 184.888 |
-| Abril | 117.317 | 115.988 | 180.432 | 178.921 |
-Total limpio: 471.978 líneas, 943.884 unidades, $3.752.231.527. Quiebre global: 60.786 de 715.690 registros (8,49 %). Tiendas con más quiebre: T01 10,29 %, T04 9,88 %, T07 9,27 %. 109 productos con quiebre en más del 15 % de sus registros.
-Si un estudiante usa *Agregar más datos* antes de exportar, los totales cambian (los registros agregados van a archivos aparte: `ventas_agregadas.csv`, `resenas_agregadas.jsonl`).
+
+## Preparar las guías de un año nuevo
+Las guías en Word llevan las cifras del año con que se generan. Cuando cambia el año (por ejemplo, cada enero):
+1. Levanta la plataforma en tu equipo con los datos de ese año (`ANIO_DATOS` en `.env`, o déjalo vacío para el último año cerrado) y espera a que cargue.
+2. En la carpeta del generador de guías: `py obtener_controles.py` (descarga los valores de `http://localhost`).
+3. `py generar_guias.py` y `py exportar_codigo_fuente.py` regeneran las guías y el código fuente con ese año.
+4. Revisa que las guías digan el año correcto en la portada y publica la nueva versión en el AVA.
+
+Si un estudiante ve un año distinto al de su guía, no es un error: las guías avisan que debe usar los valores de su panel.
+
+Si un estudiante usa *Agregar más datos* antes de exportar, los totales cambian (los registros agregados van a archivos aparte: `ventas_agregadas.csv`, `resenas_agregadas.jsonl`). Los valores de control se refieren a los archivos originales.
 ## Reglas de limpieza
 Ventas: V1 quitar repetidas; V2 quitar sin producto, cantidad o precio; V3 precio a entero sin `$` ni `.`; V4 cantidad mayor que cero; V5 quitar `SKU-9*`; V6 tienda `T01` a `T09`; V7 fecha `aaaa-mm-dd hh:mm:ss`. Inventario: quitar stock vacío o negativo, quitar `SKU-9*`, quitar repetidos por (fecha, tienda, producto) y llevar la fecha a ISO.
 ## Actividades y archivos
