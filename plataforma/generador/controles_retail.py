@@ -3,7 +3,7 @@
 
 Aplica a los archivos fuente (con defectos) las mismas reglas de limpieza que se enseñan en las guías y calcula
 las cifras que el estudiante debe obtener. El Centro de datos las muestra en su panel «Valores de control» y las
-guías se generan con estas mismas cifras, de modo que el año de los datos nunca queda desfasado.
+guías se generan con estas mismas cifras, de modo que el periodo de los datos nunca queda desfasado.
 
 Reglas de ventas: V1 quitar repetidas; V2 quitar sin producto, cantidad o precio; V3 precio a entero sin $ ni .;
 V4 cantidad mayor que cero; V5 quitar productos SKU-9*; V6 tienda T01 a T09; V7 fecha aaaa-mm-dd hh:mm:ss.
@@ -81,13 +81,13 @@ def limpiar_inventario(df):
     return d.drop_duplicates(["id_tienda", "id_producto", "fecha"])
 
 
-def calcular(out_dir, anio):
+def calcular(out_dir, periodo):
     out_dir = Path(out_dir)
     manifiesto = json.loads((out_dir / "staging" / "manifest.json").read_text(encoding="utf-8"))
     ventas_m = [m for m in manifiesto if m["dataset"] == "ventas"]
     meses = [m["archivo"][len("ventas_"):-len(".csv")] for m in ventas_m]  # 'AAAA-MM'
     productos = pd.read_csv(out_dir / "maestros" / "productos.csv", dtype=str)
-    res = {"anio": int(anio), "meses": meses, "version_controles": 1}
+    res = {"periodo": int(periodo), "meses": meses, "version_controles": 1}
 
     ventas_limpias, mensual, por_archivo = [], {}, {}
     for m, tag in zip(ventas_m, meses):
@@ -188,8 +188,8 @@ def calcular(out_dir, anio):
     return res
 
 
-def escribir(out_dir, anio):
-    res = calcular(out_dir, anio)
+def escribir(out_dir, periodo):
+    res = calcular(out_dir, periodo)
     destino = Path(out_dir) / "controles.json"
     destino.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return destino

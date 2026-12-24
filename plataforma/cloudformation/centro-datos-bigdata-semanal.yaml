@@ -189,8 +189,8 @@ Resources:
           aleatorio() { head -c 64 /dev/urandom | od -An -tx1 | tr -d " \n" | cut -c1-$1; }
           CLAVE_DB=$(aleatorio 32); CLAVE_RO=$(aleatorio 24)
           if [ -z "$CLAVE_DB" ] || [ -z "$CLAVE_RO" ]; then echo "No se pudieron generar las claves internas"; fallo; fi
-          ANIO_DATOS_PARAM="${PeriodoDatos}"
-          if [ "$ANIO_DATOS_PARAM" = "auto" ]; then ANIO_DATOS_PARAM=""; fi
+          PERIODO_DATOS_PARAM="${PeriodoDatos}"
+          if [ "$PERIODO_DATOS_PARAM" = "auto" ]; then PERIODO_DATOS_PARAM=""; fi
           cat > .env <<EOF
           POSTGRES_PASSWORD=$CLAVE_DB
           SUPERSET_RO_PASSWORD=$CLAVE_RO
@@ -198,7 +198,7 @@ Resources:
           BUCKET_NAME=${Bucket}
           AWS_REGION=${AWS::Region}
           KINESIS_STREAM=${FlujoKinesis}
-          ANIO_DATOS=$ANIO_DATOS_PARAM
+          PERIODO_DATOS=$PERIODO_DATOS_PARAM
           EOF
           chmod 600 .env
 

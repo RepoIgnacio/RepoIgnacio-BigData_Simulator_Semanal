@@ -1,26 +1,26 @@
 # Guía del docente
 ## Qué entrega el Centro de datos
-Un solo caso, Cordillera Retail, con datos sintéticos y deterministas: para un mismo año, todos los estudiantes reciben exactamente los mismos archivos. El contenedor `generador` los crea una vez en el volumen `/datos` y el backend los carga en PostgreSQL.
+Un solo caso, Cordillera Retail, con datos sintéticos y deterministas: para un mismo periodo, todos los estudiantes reciben exactamente los mismos archivos. El contenedor `generador` los crea una vez en el volumen `/datos` y el backend los carga en PostgreSQL.
 
 | Dato | Cantidad (preajuste `curso`) |
 |---|---|
 | Productos / tiendas / clientes | 1.000 (SKU-00001 a SKU-01000) / 9 (T01 a T09, T09 es el canal online) / 5.000 |
-| Histórico batch | Enero a abril del **año de los datos** (cuatro meses) |
-| Ventas, inventario y reseñas | Unas 470 mil líneas de venta, 720 mil registros de inventario y 1.900 reseñas (varían levemente por año) |
+| Histórico batch | Enero a abril del **periodo de los datos** (cuatro meses) |
+| Ventas, inventario y reseñas | Unas 470 mil líneas de venta, 720 mil registros de inventario y 1.900 reseñas (varían levemente por periodo) |
 | Parámetros de stock | 6.000 combinaciones tienda-producto |
 
 Los clientes contienen datos personales sintéticos (RUT, nombre, correo, teléfono). No son personas reales.
 
-## El año de los datos
-- **Automático.** Al crear el entorno, el generador toma el **último año cerrado**: el año anterior al de la fecha del servidor. Una instancia creada en 2027 trabaja con datos de 2026.
-- **Mismo año, mismos datos.** La semilla depende del año. El catálogo (productos, proveedores, tiendas y clientes) es siempre el mismo; cambian las ventas, el inventario y las reseñas.
-- **Lo que se indica al estudiante.** Las guías y la plantilla le piden dejar `PeriodoDatos` en `auto`, para que cargue los datos del año anterior al que cursa.
-- **Fijar un año.** La plantilla tiene el parámetro `PeriodoDatos` (`auto` por defecto). Con un año, por ejemplo `2025`, se repite ese histórico. En local, la variable `ANIO_DATOS` del `.env` hace lo mismo.
-- **Streaming** no depende del año: los eventos salen con la fecha real del momento.
-- La web muestra el año en la página batch. Las guías no fijan ningún año: remiten a ese panel.
+## El periodo de los datos
+- **Automático.** Al crear el entorno, el generador toma el **periodo anterior al actual**: el año anterior al de la fecha del servidor. Una instancia creada en 2027 trabaja con datos de 2026.
+- **Mismo periodo, mismos datos.** La semilla depende del periodo. El catálogo (productos, proveedores, tiendas y clientes) es siempre el mismo; cambian las ventas, el inventario y las reseñas.
+- **Lo que se indica al estudiante.** Las guías y la plantilla le piden dejar `PeriodoDatos` en `auto`, para que cargue los datos del periodo anterior al que cursa.
+- **Fijar un periodo.** La plantilla tiene el parámetro `PeriodoDatos` (`auto` por defecto). Con un periodo, por ejemplo `2025`, se repite ese histórico. En local, la variable `PERIODO_DATOS` del `.env` hace lo mismo.
+- **Streaming** no depende del periodo: los eventos salen con la fecha real del momento.
+- La web muestra el periodo en la página batch. Las guías no fijan ningún periodo: remiten a ese panel.
 
 ## Soluciones y valores de control
-Las cifras que el estudiante debe obtener (filas tras cada regla de limpieza, productos más y menos vendidos, quiebres, tamaños de archivo) **dependen del año**, así que no están escritas a mano:
+Las cifras que el estudiante debe obtener (filas tras cada regla de limpieza, productos más y menos vendidos, quiebres, tamaños de archivo) **dependen del periodo**, así que no están escritas a mano:
 - El generador las calcula al crear los datos (`/datos/controles.json`) con las mismas reglas que enseñan las guías.
 - El backend las sirve en `GET /api/batch/controles`, midiendo los tamaños sobre los archivos que realmente exporta.
 - La página batch las muestra en **Valores de control de tu entorno**. Es la fuente de verdad del estudiante.
@@ -31,10 +31,10 @@ docker compose exec backend cat /datos/controles.json                   # valore
 ```
 
 ## Guías permanentes
-Las guías no llevan años ni cifras que dependan de los datos, así que **sirven para cualquier año sin regenerarlas**:
-- Los archivos se nombran con **AAAA**, el año de los datos del estudiante (`ventas_AAAA-01.csv`). Los comandos usan la variable `ANIO=AAAA`.
+Las guías no llevan periodos ni cifras que dependan de los datos, así que **sirven para cualquier periodo sin regenerarlas**:
+- Los archivos se nombran con **AAAA**, el periodo de los datos del estudiante (`ventas_AAAA-01.csv`). Los comandos usan la variable `PERIODO=AAAA`.
 - Cada comprobación remite a un bloque del panel **Valores de control de tu entorno** por su número y nombre (por ejemplo, «bloque 3. Enero paso a paso»).
-- Una nota en cada guía explica que deben dejar `PeriodoDatos` en `auto`, que los datos batch son de enero a abril del año anterior al que cursan y que el streaming usa la fecha actual.
+- Una nota en cada guía explica que deben dejar `PeriodoDatos` en `auto`, que los datos batch son de enero a abril del periodo anterior al que cursan y que el streaming usa la fecha actual.
 
 Si se cambian los títulos o el orden de los bloques del panel (`frontend/public/js/batch.js`), hay que actualizar las guías. La prueba `panel_guias.test.js` avisa si se modifican.
 

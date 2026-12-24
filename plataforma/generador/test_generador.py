@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Pruebas del generador de datos: año de los datos, determinismo y valores de control.
+"""Pruebas del generador de datos: periodo de los datos, determinismo y valores de control.
 
 Uso (desde esta carpeta, con numpy y pandas instalados):  python -m unittest test_generador -v
 Usa el preajuste «mini», que genera en pocos segundos.
@@ -16,10 +16,10 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 
 
-def generar(salida, anio=None, extra=()):
+def generar(salida, periodo=None, extra=()):
     cmd = [sys.executable, str(AQUI / "generar_datos_retail.py"), "--preset", "mini", "--salida", str(salida), *extra]
-    if anio is not None:
-        cmd += ["--anio", str(anio)]
+    if periodo is not None:
+        cmd += ["--periodo", str(periodo)]
     subprocess.run(cmd, check=True, capture_output=True, text=True)
 
 
@@ -41,29 +41,29 @@ class PruebasGenerador(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_mismo_anio_mismos_datos(self):
+    def test_mismo_periodo_mismos_datos(self):
         for rel in ("staging/ventas_2026-01.csv", "staging/inventario_2026-01.csv", "maestros/parametros_stock.csv",
                     "resenas/resenas_2026-01.jsonl", "controles.json"):
             self.assertEqual(huella(self.a2026, rel), huella(self.a2026b, rel), rel)
 
-    def test_otro_anio_otros_datos_y_fechas(self):
+    def test_otro_periodo_otros_datos_y_fechas(self):
         self.assertTrue((self.a2026 / "staging" / "ventas_2026-01.csv").exists())
         self.assertFalse((self.a2026 / "staging" / "ventas_2025-01.csv").exists())
         self.assertNotEqual(huella(self.a2025, "staging/ventas_2025-01.csv"), huella(self.a2026, "staging/ventas_2026-01.csv"))
         c25 = json.loads((self.a2025 / "controles.json").read_text(encoding="utf-8"))
         c26 = json.loads((self.a2026 / "controles.json").read_text(encoding="utf-8"))
-        self.assertEqual((c25["anio"], c26["anio"]), (2025, 2026))
+        self.assertEqual((c25["periodo"], c26["periodo"]), (2025, 2026))
         self.assertTrue(all(m.startswith("2026-") for m in c26["meses"]))
 
-    def test_el_catalogo_no_cambia_entre_anios(self):
+    def test_el_catalogo_no_cambia_entre_periodos(self):
         self.assertEqual(huella(self.a2025, "maestros/productos.csv"), huella(self.a2026, "maestros/productos.csv"))
         self.assertEqual(huella(self.a2025, "maestros/proveedores.csv"), huella(self.a2026, "maestros/proveedores.csv"))
 
-    def test_sin_anio_usa_el_ultimo_anio_cerrado(self):
+    def test_sin_periodo_usa_el_periodo_anterior(self):
         with tempfile.TemporaryDirectory() as d:
             generar(Path(d) / "auto")
             c = json.loads((Path(d) / "auto" / "controles.json").read_text(encoding="utf-8"))
-            self.assertEqual(c["anio"], date.today().year - 1)
+            self.assertEqual(c["periodo"], date.today().year - 1)
 
     def test_valores_de_control_coherentes(self):
         c = json.loads((self.a2026 / "controles.json").read_text(encoding="utf-8"))

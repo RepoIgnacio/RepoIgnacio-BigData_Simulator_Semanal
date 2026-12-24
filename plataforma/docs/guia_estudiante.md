@@ -18,7 +18,7 @@ Una sola EC2 **t3.large** (2 vCPU, 8 GB, disco de 30 GB, Amazon Linux 2023). Ah�
 6. Pulsa **Ingresar clave**, escribe tu clave y **Comprobar acceso a S3**. Debe decir *Accesible*.
 7. Anota **NombreBucket**: lo usarás en todas las actividades.
 ## Los datos de tu entorno
-Al crear la pila, deja **PeriodoDatos** en `auto`: el entorno carga los datos (enero a abril) del **año anterior al que cursas la asignatura**. Si cursas en 2027, tus datos serán de 2026. En la página batch, la sección **Valores de control de tu entorno** muestra el año y las cifras que debes obtener al seguir las guías. Si el año de tu guía es otro, usa siempre esos valores.
+Al crear la pila, deja **PeriodoDatos** en `auto`: el entorno carga los datos (enero a abril) del **periodo anterior al que cursas la asignatura**. Si cursas en 2027, tus datos serán de 2026. En la página batch, la sección **Valores de control de tu entorno** muestra el periodo y las cifras que debes obtener al seguir las guías. Si el año de tu guía es otro, usa siempre esos valores.
 ## Qué se creó
 | Recurso | Para qué sirve |
 |---|---|

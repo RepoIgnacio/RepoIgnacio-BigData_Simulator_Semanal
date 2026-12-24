@@ -43,9 +43,9 @@ test('el bucket se llama centro-datos-bigdata-semanal-bucket- y un sufijo de la 
   assert.match(texto, /!Split \['\/', !Ref 'AWS::StackId'\]/);
 });
 
-test('el año de los datos se elige con el parámetro PeriodoDatos, en auto por defecto', () => {
+test('el periodo de los datos se elige con el parámetro PeriodoDatos, en auto por defecto', () => {
   const texto = fs.readFileSync(path.join(CARPETA, 'centro-datos-bigdata-semanal.yaml'), 'utf8');
   assert.match(texto, /  PeriodoDatos:\n    Type: String\n    Default: auto/);
-  assert.match(texto, /ANIO_DATOS_PARAM=\"\$\{PeriodoDatos\}\"/);
+  assert.match(texto, /PERIODO_DATOS_PARAM=\"\$\{PeriodoDatos\}\"/);
   assert.ok(!texto.includes('AnioDatos'));
 });

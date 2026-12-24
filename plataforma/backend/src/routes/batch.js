@@ -28,7 +28,7 @@ module.exports = function rutasBatch({ pool, config, almacen, requerirClave }) {
     res.json({ tiendas: t.rows, productos: p.rows });
   }));
 
-  // Valores de control del entorno: lo que el estudiante debe obtener al seguir las guías con los datos de su año
+  // Valores de control del entorno: lo que el estudiante debe obtener al seguir las guías con los datos de su periodo
   r.get('/batch/controles', asyncHandler(async (req, res) => {
     res.json(await controles.obtener({ pool, config }));
   }));

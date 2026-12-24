@@ -207,10 +207,10 @@ test('la semilla es idempotente: reiniciar no duplica datos', async () => {
 test('valores de control: los tamaños coinciden con los archivos que realmente se exportan', async () => {
   const c = await t.llamar('GET', '/batch/controles', { clave: '' });
   assert.equal(c.status, 200);
-  assert.equal(c.json.anio, 2025);
+  assert.equal(c.json.periodo, 2025);
   assert.deepEqual(c.json.meses, ['2025-01', '2025-02']);
   assert.ok(c.json.pasos_enero.length === 5 && c.json.total_limpio.filas > 0);
-  assert.equal((await t.llamar('GET', '/sistema/info', { clave: '' })).json.anioDatos, 2025);
+  assert.equal((await t.llamar('GET', '/sistema/info', { clave: '' })).json.periodoDatos, 2025);
   // se exporta todo el lote y se comparan bytes y saltos de línea con lo informado
   const ex = await t.llamar('POST', '/batch/exportar', { cuerpo: { dataset: 'todo', formato: 'csv' } });
   assert.equal(ex.status, 201);

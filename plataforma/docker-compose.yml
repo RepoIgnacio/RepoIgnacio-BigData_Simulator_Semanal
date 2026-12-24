@@ -14,8 +14,8 @@ services:
         if [ -f /datos/.listo ]; then echo "Datos ya generados";
         else python generar_datos_retail.py --preset ${PRESET_DATOS:-curso} --salida /datos && touch /datos/.listo; fi
     environment:
-      # Año de los datos. Vacío = automático: el último año cerrado (el año anterior al actual)
-      ANIO_DATOS: ${ANIO_DATOS:-}
+      # Periodo de los datos. Vacío = automático: el periodo anterior al actual (el año anterior a hoy)
+      PERIODO_DATOS: ${PERIODO_DATOS:-}
     volumes:
       - datos:/datos
     restart: "no"

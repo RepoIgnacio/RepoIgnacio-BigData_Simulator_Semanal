@@ -21,7 +21,7 @@ module.exports = function rutasSistema({ pool, config, almacen, requerirClave, f
       kinesisPorDefecto: config.kinesisStreamDefault,
       claveConfigurada: !!config.apiKey,
       plataforma: config.plataforma,
-      anioDatos: controles.anioDatos(config),
+      periodoDatos: controles.periodoDatos(config),
     });
   });
 

@@ -22,13 +22,19 @@ function contarSaltos(buf) {
 function leerBase(config) {
   const ruta = path.join(config.datosDir, 'controles.json');
   if (!fs.existsSync(ruta)) throw new AppError(404, 'Este entorno no tiene valores de control.');
-  return JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  const base = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  // Entornos creados antes del cambio de nombre guardan el periodo como 'anio'.
+  if (base.periodo === undefined && base.anio !== undefined) {
+    base.periodo = base.anio;
+    delete base.anio;
+  }
+  return base;
 }
 
-/** Año de los datos (el del histórico batch), o null si no se pudo leer. */
-function anioDatos(config) {
+/** Periodo de los datos (el del histórico batch), o null si no se pudo leer. */
+function periodoDatos(config) {
   try {
-    return leerBase(config).anio;
+    return leerBase(config).periodo;
   } catch (_) {
     return null;
   }
@@ -53,4 +59,4 @@ function reiniciarCache() {
   cache = null;
 }
 
-module.exports = { obtener, anioDatos, reiniciarCache };
+module.exports = { obtener, periodoDatos, reiniciarCache };

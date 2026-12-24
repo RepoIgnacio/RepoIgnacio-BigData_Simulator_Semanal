@@ -7,7 +7,7 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 
 | Procesamiento | Qué te entrega | Qué haces con ello |
 |---|---|---|
-| **Batch** | Cuatro meses (enero a abril del último año cerrado, que se calcula solo al crear tu entorno) de ventas, inventario y reseñas, más productos, tiendas, proveedores, clientes y parámetros de stock. Los archivos llegan con los defectos de un sistema real | Los exportas a tu bucket de S3 y los llevas por ingesta, limpieza, data lake y visualización |
+| **Batch** | Cuatro meses (enero a abril del periodo anterior al actual, que se calcula solo al crear tu entorno) de ventas, inventario y reseñas, más productos, tiendas, proveedores, clientes y parámetros de stock. Los archivos llegan con los defectos de un sistema real | Los exportas a tu bucket de S3 y los llevas por ingesta, limpieza, data lake y visualización |
 | **Streaming** | Eventos de venta y de movimiento de inventario, generados en vivo | Los envías a Kinesis, los validas con Lambda, los guardas con Firehose y los cruzas con el batch |
 
 > Las **evaluaciones parciales** usan **otro caso, en otra plataforma distinta**. Esta es solo para las actividades semanales.
@@ -20,7 +20,7 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 ## Primero: montar la plataforma
 1. En AWS Academy abre el **Learner Lab**, pulsa **Start Lab** y entra a la consola de AWS.
 2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → elige `centro-datos-bigdata-semanal.yaml`.
-3. Nombre de la pila: `centro-datos-big-data-semanal`. Escribe tu **ClaveAcceso**. Deja **PeriodoDatos** en `auto`: carga los datos del año anterior al que cursas la asignatura. **NombreParDeClaves** ya viene en `vockey`, el par de claves del Learner Lab: déjalo así (puedes descargarlo en **AWS Details** de AWS Academy). **AbrirSSH** ya viene en `si` (lo necesitas para instalar Superset): déjalo así. Deja lo demás igual.
+3. Nombre de la pila: `centro-datos-big-data-semanal`. Escribe tu **ClaveAcceso**. Deja **PeriodoDatos** en `auto`: carga los datos del periodo anterior al que cursas la asignatura. **NombreParDeClaves** ya viene en `vockey`, el par de claves del Learner Lab: déjalo así (puedes descargarlo en **AWS Details** de AWS Academy). **AbrirSSH** ya viene en `si` (lo necesitas para instalar Superset): déjalo así. Deja lo demás igual.
 4. En **Configurar opciones de pila** → **Permisos** → **Rol de IAM**, selecciona **LabRole**. Luego **Next** → **Submit**.
 5. Espera **CREATE_COMPLETE** (8 a 15 minutos).
 6. En la pestaña **Outputs** abre **UrlDashboard** (con `http://`) y anota **NombreBucket**.

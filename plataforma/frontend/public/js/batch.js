@@ -152,7 +152,7 @@
       cont.replaceChildren(el('p', { class: 'pequeno', texto: 'Los valores de control no están disponibles en este entorno.' }));
       return;
     }
-    document.querySelectorAll('.anio-datos').forEach((n) => { n.textContent = String(c.anio); });
+    document.querySelectorAll('.periodo-datos').forEach((n) => { n.textContent = String(c.periodo); });
     const mm = c.meses.map((m) => m.slice(-2));
     const perfil = c.perfil_ventas_enero;
     const etiquetasPerfil = [
