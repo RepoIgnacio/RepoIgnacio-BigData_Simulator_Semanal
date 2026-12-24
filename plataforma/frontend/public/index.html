@@ -34,13 +34,20 @@
 
     <div class="accesos">
       <a class="acceso" href="batch.html">
-        <div class="icono" aria-hidden="true">1</div>
+        <div class="encabezado-acceso">
+          <div class="icono" aria-hidden="true">1</div>
+          <span class="experiencia">Actividad experiencia 2: Procesamiento batch</span>
+        </div>
         <h3>Actividad procesamiento batch</h3>
         <p>El histórico de Cordillera Retail: ventas, inventario, productos y opiniones de clientes. Extrae el lote a <code>export_batch/</code>, agrega tus propios registros y construye la plataforma de datos.</p>
         <span class="ir">Ir a procesamiento batch</span>
       </a>
       <a class="acceso stream" href="streaming.html">
-        <div class="icono" aria-hidden="true">2</div>
+        <div class="encabezado-acceso">
+          <div class="icono" aria-hidden="true">2</div>
+          <span class="candado" aria-hidden="true" hidden>&#128274;</span>
+          <span class="experiencia">Actividad experiencia 3: Procesamiento streaming</span>
+        </div>
         <h3>Actividad procesamiento streaming</h3>
         <p>La operación de hoy: ventas del punto de venta y movimientos de inventario en tiempo real. Genera, crea y edita eventos, conéctalos con Kinesis y detecta productos en riesgo de quiebre.</p>
         <span class="ir">Ir a procesamiento streaming</span>
@@ -96,7 +103,7 @@
         const tarjeta = document.querySelector('a.acceso.stream');
         tarjeta.classList.add('bloqueada');
         tarjeta.querySelector('.ir').textContent = 'Bloqueada: se habilita con el código de tu docente';
-        tarjeta.querySelector('.icono').textContent = '\uD83D\uDD12';
+        tarjeta.querySelector('.candado').hidden = false;   // el número 2 se mantiene y el candado queda al lado
       }).catch(() => {});
       function comprobarApi() {
         return api('/health').then((h) => {

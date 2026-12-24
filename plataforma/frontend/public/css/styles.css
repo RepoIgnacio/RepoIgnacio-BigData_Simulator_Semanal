@@ -206,6 +206,7 @@ footer.pie { max-width: 1180px; margin: 0 auto; padding: 0 24px 30px; font-size:
 .pie .firma strong { color: var(--azul, #002A5C); }
 .acceso.stream.bloqueada { border-top-color: #9aa3b2; }
 .acceso.stream.bloqueada .icono { background: #6b7280; color: #fff; }
+.acceso.stream.bloqueada .experiencia { color: #6b7280; }
 .acceso.stream.bloqueada .ir { color: #6b7280; }
 .panel-bloqueo { max-width: 720px; }
 .panel-bloqueo .candado { font-size: 2.4rem; }
@@ -228,3 +229,8 @@ th.der, td.der { text-align: right; font-variant-numeric: tabular-nums; }
 .semaforo.pendiente { background: #9aa3b2; }
 .leyenda-semaforo { font-size: 0.8rem; color: #6b7280; margin-left: auto; }
 .leyenda-semaforo .semaforo { width: 10px; height: 10px; margin: 0 4px 0 10px; }
+/* Número de la actividad, candado y experiencia en la misma fila */
+.acceso .encabezado-acceso { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.acceso .encabezado-acceso .icono { margin: 0; flex: 0 0 auto; }
+.acceso .experiencia { font-weight: 700; color: var(--azul-medio); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.acceso .candado { font-size: 1.7rem; line-height: 1; }

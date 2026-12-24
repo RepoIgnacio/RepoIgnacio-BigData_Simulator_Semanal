@@ -71,6 +71,7 @@ plataforma/
 El detalle técnico de la aplicación está en [`plataforma/README.md`](plataforma/README.md).
 
 ## Estado
-Probado de forma local (Docker y un S3 simulado). Falta una pasada completa en un Learner Lab real.
+- Probado en local (Docker) y en AWS Academy Learner Lab.
 
-Desarrollado por **Ignacio Pastenet**. Docente y Coordinador de Línea Cloud, Duoc UC.
+## Autor
+- Desarrollado por **Ignacio Andrés Pastenet Muñoz**. Docente y Coordinador de Línea Cloud, DuocUC.
