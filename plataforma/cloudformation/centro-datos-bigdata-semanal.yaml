@@ -12,7 +12,7 @@ Metadata:
       - Label: { default: Instancia }
         Parameters: [TipoInstancia, UsarIPElastica, NombreParDeClaves, AbrirSSH]
       - Label: { default: Aplicacion }
-        Parameters: [FlujoKinesis, AnioDatos, RepositorioGit, RamaGit, CarpetaApp]
+        Parameters: [FlujoKinesis, PeriodoDatos, RepositorioGit, RamaGit, CarpetaApp]
       - Label: { default: Avanzado }
         Parameters: [ImagenAmi]
 
@@ -60,7 +60,7 @@ Parameters:
     Default: https://github.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal.git
     AllowedPattern: 'https://[A-Za-z0-9._/-]+\.git'
     Description: Repositorio publico con el codigo de la aplicacion.
-  AnioDatos:
+  PeriodoDatos:
     Type: String
     Default: auto
     AllowedPattern: 'auto|20[0-9]{2}'
@@ -189,7 +189,7 @@ Resources:
           aleatorio() { head -c 64 /dev/urandom | od -An -tx1 | tr -d " \n" | cut -c1-$1; }
           CLAVE_DB=$(aleatorio 32); CLAVE_RO=$(aleatorio 24)
           if [ -z "$CLAVE_DB" ] || [ -z "$CLAVE_RO" ]; then echo "No se pudieron generar las claves internas"; fallo; fi
-          ANIO_DATOS_PARAM="${AnioDatos}"
+          ANIO_DATOS_PARAM="${PeriodoDatos}"
           if [ "$ANIO_DATOS_PARAM" = "auto" ]; then ANIO_DATOS_PARAM=""; fi
           cat > .env <<EOF
           POSTGRES_PASSWORD=$CLAVE_DB

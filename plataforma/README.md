@@ -20,7 +20,7 @@ Todo corre en **una EC2** con Docker Compose, en la VPC por defecto del laborato
 | `frontend` | nginx con las tres páginas y proxy hacia `/api` |
 
 ## El año de los datos
-El histórico batch corresponde al **último año cerrado** (el año anterior al de hoy) y se calcula solo al crear el entorno. Se puede fijar con el parámetro `AnioDatos` de la plantilla o con `ANIO_DATOS` en `.env`. El streaming usa siempre la fecha real. La página batch incluye **Valores de control de tu entorno** (`GET /api/batch/controles`): las cifras que el estudiante debe obtener, calculadas sobre sus propios datos.
+El histórico batch corresponde al **último año cerrado** (el año anterior al de hoy) y se calcula solo al crear el entorno. Se puede fijar con el parámetro `PeriodoDatos` de la plantilla o con `ANIO_DATOS` en `.env`. El streaming usa siempre la fecha real. La página batch incluye **Valores de control de tu entorno** (`GET /api/batch/controles`): las cifras que el estudiante debe obtener, calculadas sobre sus propios datos.
 
 ## Páginas
 1. **Centro de datos Asignatura Big Data** (`index.html`): bienvenida, estado del entorno y acceso a las dos actividades.

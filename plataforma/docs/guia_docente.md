@@ -14,8 +14,8 @@ Los clientes contienen datos personales sintéticos (RUT, nombre, correo, teléf
 ## El año de los datos
 - **Automático.** Al crear el entorno, el generador toma el **último año cerrado**: el año anterior al de la fecha del servidor. Una instancia creada en 2027 trabaja con datos de 2026.
 - **Mismo año, mismos datos.** La semilla depende del año. El catálogo (productos, proveedores, tiendas y clientes) es siempre el mismo; cambian las ventas, el inventario y las reseñas.
-- **Lo que se indica al estudiante.** Las guías y la plantilla le piden dejar `AnioDatos` en `auto`, para que cargue los datos del año anterior al que cursa.
-- **Fijar un año.** La plantilla tiene el parámetro `AnioDatos` (`auto` por defecto). Con un año, por ejemplo `2025`, se repite ese histórico. En local, la variable `ANIO_DATOS` del `.env` hace lo mismo.
+- **Lo que se indica al estudiante.** Las guías y la plantilla le piden dejar `PeriodoDatos` en `auto`, para que cargue los datos del año anterior al que cursa.
+- **Fijar un año.** La plantilla tiene el parámetro `PeriodoDatos` (`auto` por defecto). Con un año, por ejemplo `2025`, se repite ese histórico. En local, la variable `ANIO_DATOS` del `.env` hace lo mismo.
 - **Streaming** no depende del año: los eventos salen con la fecha real del momento.
 - La web muestra el año en la página batch. Las guías no fijan ningún año: remiten a ese panel.
 
@@ -34,7 +34,7 @@ docker compose exec backend cat /datos/controles.json                   # valore
 Las guías no llevan años ni cifras que dependan de los datos, así que **sirven para cualquier año sin regenerarlas**:
 - Los archivos se nombran con **AAAA**, el año de los datos del estudiante (`ventas_AAAA-01.csv`). Los comandos usan la variable `ANIO=AAAA`.
 - Cada comprobación remite a un bloque del panel **Valores de control de tu entorno** por su número y nombre (por ejemplo, «bloque 3. Enero paso a paso»).
-- Una nota en cada guía explica que deben dejar `AnioDatos` en `auto`, que los datos batch son de enero a abril del año anterior al que cursan y que el streaming usa la fecha actual.
+- Una nota en cada guía explica que deben dejar `PeriodoDatos` en `auto`, que los datos batch son de enero a abril del año anterior al que cursan y que el streaming usa la fecha actual.
 
 Si se cambian los títulos o el orden de los bloques del panel (`frontend/public/js/batch.js`), hay que actualizar las guías. La prueba `panel_guias.test.js` avisa si se modifican.
 
