@@ -65,7 +65,7 @@ Parameters:
     Default: auto
     AllowedPattern: 'auto|20[0-9]{2}'
     ConstraintDescription: Escribe auto o un numero de cuatro cifras, por ejemplo 2026.
-    Description: Dejalo en auto. Con auto se cargan los datos (enero a abril) del anio anterior al que cursas la asignatura. Cambialo solo si tu docente indica otro anio.
+    Description: Dejalo en auto. Con auto se cargan los datos (enero a abril) del periodo anterior al que cursas la asignatura. Cambialo solo si tu docente indica otro periodo.
   CarpetaApp:
     Type: String
     Default: plataforma
