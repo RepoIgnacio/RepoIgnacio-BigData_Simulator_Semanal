@@ -14,6 +14,7 @@ Los clientes contienen datos personales sintéticos (RUT, nombre, correo, teléf
 ## El año de los datos
 - **Automático.** Al crear el entorno, el generador toma el **último año cerrado**: el año anterior al de la fecha del servidor. Una instancia creada en 2027 trabaja con datos de 2026.
 - **Mismo año, mismos datos.** La semilla depende del año. El catálogo (productos, proveedores, tiendas y clientes) es siempre el mismo; cambian las ventas, el inventario y las reseñas.
+- **Lo que se indica al estudiante.** Las guías y la plantilla le piden dejar `AnioDatos` en `auto`, para que cargue los datos del año anterior al que cursa. Cada guía dice para qué edición se preparó (por ejemplo, «quienes cursan en 2027, con datos de 2026»).
 - **Fijar un año.** La plantilla tiene el parámetro `AnioDatos` (`auto` por defecto). Con un año, por ejemplo `2025`, se repite ese histórico. En local, la variable `ANIO_DATOS` del `.env` hace lo mismo.
 - **Streaming** no depende del año: los eventos salen con la fecha real del momento.
 - La web muestra el año en la página batch, y las guías declaran con qué año se prepararon.

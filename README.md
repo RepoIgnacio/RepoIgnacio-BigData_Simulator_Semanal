@@ -20,7 +20,7 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 ## Primero: montar la plataforma
 1. En AWS Academy abre el **Learner Lab**, pulsa **Start Lab** y entra a la consola de AWS.
 2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → elige `centro-datos-bigdata-semanal.yaml`.
-3. Nombre de la pila: `centro-datos-semanal`. Escribe tu **ClaveAcceso**. **AbrirSSH** ya viene en `si` (lo necesitas para instalar Superset): déjalo así. Deja lo demás igual.
+3. Nombre de la pila: `centro-datos-semanal`. Escribe tu **ClaveAcceso**. Deja **AnioDatos** en `auto`: carga los datos del año anterior al que cursas la asignatura. **AbrirSSH** ya viene en `si` (lo necesitas para instalar Superset): déjalo así. Deja lo demás igual.
 4. Espera **CREATE_COMPLETE** (8 a 15 minutos).
 5. En la pestaña **Outputs** abre **UrlDashboard** (con `http://`) y anota **NombreBucket**.
 6. En la página de inicio pulsa **Ingresar clave**, escribe tu clave y comprueba el acceso a S3. Debe decir *Accesible*.
