@@ -221,3 +221,10 @@ details.control > :not(summary) { margin-left: 14px; margin-right: 14px; }
 details.control > .tabla-wrap { margin-top: 10px; margin-bottom: 12px; }
 details.control h4 { margin: 14px 14px 6px; color: var(--azul); }
 th.der, td.der { text-align: right; font-variant-numeric: tabular-nums; }
+/* Semáforo del estado del entorno */
+.semaforo { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; background: #9aa3b2; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06); }
+.semaforo.ok { background: var(--verde); box-shadow: 0 0 0 3px rgba(30, 158, 90, 0.2); }
+.semaforo.error { background: #d93025; box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.2); }
+.semaforo.pendiente { background: #9aa3b2; }
+.leyenda-semaforo { font-size: 0.8rem; color: #6b7280; margin-left: auto; }
+.leyenda-semaforo .semaforo { width: 10px; height: 10px; margin: 0 4px 0 10px; }

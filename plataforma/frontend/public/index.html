@@ -50,13 +50,14 @@
     <section class="tarjeta amarilla" aria-labelledby="estado-sistema">
       <h2 id="estado-sistema">Estado de tu entorno</h2>
       <div class="cuadricula c3">
-        <div class="indicador"><div class="valor chico" id="est-api">Comprobando...</div><div class="nombre">Aplicación y base de datos</div></div>
-        <div class="indicador verde"><div class="valor chico mono" id="info-bucket">...</div><div class="nombre">Tu bucket de S3</div></div>
-        <div class="indicador amarillo"><div class="valor chico" id="est-s3">Sin comprobar</div><div class="nombre">Acceso a S3 desde la instancia</div></div>
+        <div class="indicador"><div class="valor chico" id="est-api">Comprobando...</div><div class="nombre"><span class="semaforo pendiente" id="sem-api" role="img" aria-label="Comprobando"></span>Aplicación y base de datos</div></div>
+        <div class="indicador verde"><div class="valor chico mono" id="info-bucket">...</div><div class="nombre"><span class="semaforo pendiente" id="sem-bucket" role="img" aria-label="Comprobando"></span>Tu bucket de S3</div></div>
+        <div class="indicador amarillo"><div class="valor chico" id="est-s3">Sin comprobar</div><div class="nombre"><span class="semaforo pendiente" id="sem-s3" role="img" aria-label="Sin comprobar"></span>Acceso a S3 desde la instancia</div></div>
       </div>
       <div class="fila-botones">
         <button type="button" class="secundario" id="btn-s3">Comprobar acceso a S3</button>
         <span class="pequeno">La comprobación requiere la clave de acceso.</span>
+        <span class="leyenda-semaforo"><span class="semaforo ok"></span>Conectado <span class="semaforo error"></span>No conectado <span class="semaforo pendiente"></span>Sin comprobar</span>
       </div>
     </section>
 
@@ -75,7 +76,21 @@
   <script src="js/common.js"></script>
   <script>
     (function () {
-      const { api, accion, $, aviso } = window.Centro;
+      const { api, accion, $, aviso, clave } = window.Centro;
+      // Semáforo: verde = conectado, rojo = no conectado, gris = todavía sin comprobar
+      const TEXTO = { ok: 'Conectado', error: 'No conectado', pendiente: 'Sin comprobar' };
+      function semaforo(id, estado, detalle) {
+        const s = document.getElementById(id);
+        s.className = 'semaforo ' + estado;
+        s.setAttribute('aria-label', TEXTO[estado]);
+        s.title = detalle || TEXTO[estado];
+      }
+      async function comprobarS3() {
+        const r = await api('/sistema/s3', { auth: true });
+        $('#est-s3').textContent = r.ok ? 'Accesible' : 'Sin acceso';
+        semaforo('sem-s3', r.ok ? 'ok' : 'error', r.ok ? 'La instancia lee y escribe en tu bucket' : r.mensaje);
+        return r;
+      }
       api('/sistema/fases').then((f) => {
         if (f.streaming && f.streaming.habilitado) return;
         const tarjeta = document.querySelector('a.acceso.stream');
@@ -83,13 +98,28 @@
         tarjeta.querySelector('.ir').textContent = 'Bloqueada: se habilita con el código de tu docente';
         tarjeta.querySelector('.icono').textContent = '\uD83D\uDD12';
       }).catch(() => {});
-      api('/health').then((h) => {
-        $('#est-api').textContent = 'Operativa';
-        $('#version').textContent = 'v' + h.version;
-      }).catch(() => { $('#est-api').textContent = 'Sin respuesta'; });
+      function comprobarApi() {
+        return api('/health').then((h) => {
+          $('#est-api').textContent = 'Operativa';
+          $('#version').textContent = 'v' + h.version;
+          semaforo('sem-api', 'ok', 'La aplicación responde y la base de datos está en línea');
+        }).catch(() => {
+          $('#est-api').textContent = 'Sin respuesta';
+          semaforo('sem-api', 'error', 'La aplicación o la base de datos no responden');
+        });
+      }
+      comprobarApi();
+      setInterval(comprobarApi, 30000);
+      api('/sistema/info').then((i) => {
+        semaforo('sem-bucket', i.bucket ? 'ok' : 'error', i.bucket ? 'Bucket asignado a tu entorno' : 'Tu entorno no tiene un bucket configurado');
+      }).catch(() => {
+        $('#info-bucket').textContent = 'Sin información';
+        semaforo('sem-bucket', 'error', 'No se pudo consultar el bucket');
+      });
+      // Si ya ingresaste la clave en esta pestaña, el acceso a S3 se comprueba solo
+      if (clave.obtener()) comprobarS3().catch(() => semaforo('sem-s3', 'error', 'No se pudo comprobar el acceso a S3'));
       $('#btn-s3').addEventListener('click', (ev) => accion(ev.currentTarget, async () => {
-        const r = await api('/sistema/s3', { auth: true });
-        $('#est-s3').textContent = r.ok ? 'Accesible' : 'Sin acceso';
+        const r = await comprobarS3();
         aviso(r.ok ? 'La instancia puede acceder a tu bucket de S3.' : 'Sin acceso a S3: ' + r.mensaje, r.ok ? 'ok' : 'error');
       }));
     })();
