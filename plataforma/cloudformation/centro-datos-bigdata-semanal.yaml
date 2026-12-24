@@ -47,9 +47,9 @@ Parameters:
     Description: Opcional. Nombre del par de claves para conectarte por SSH (en el Learner Lab, vockey). Dejalo vacio si no lo necesitas.
   AbrirSSH:
     Type: String
-    Default: 'no'
-    AllowedValues: ['no', 'si']
-    Description: Abre el puerto 22 al rango de IP indicado. Solo si necesitas conectarte para diagnosticar.
+    Default: 'si'
+    AllowedValues: ['si', 'no']
+    Description: Abre el puerto 22 al rango de IP indicado. Dejalo en si para instalar Superset desde la consola con EC2 Instance Connect.
   FlujoKinesis:
     Type: String
     Default: retail-stream

@@ -67,7 +67,7 @@ Es un bloqueo pedagógico: el código de streaming está en el repositorio públ
 - Cada estudiante usa su propia cuenta del Learner Lab y su propio Centro de datos.
 - La IP elástica evita perder la dirección al reiniciar. Los contenedores arrancan solos al reanudar la instancia.
 - Para que CloudShell lea los eventos, `RangoIPPermitido` debe permitir su IP (por defecto 0.0.0.0/0).
-- Para instalar Superset desde la consola, la pila se crea con `AbrirSSH = si`.
+- `AbrirSSH` viene en `si` por defecto: el estudiante lo necesita para instalar Superset desde la consola con EC2 Instance Connect.
 ## Puntos sin verificar en un Learner Lab real
 - CloudFormation con instancia, IP elástica y perfil de instancia, y que el rol permita S3 y Kinesis desde Docker (salto de IMDS).
 - Nombres exactos de menús de AWS Glue DataBrew (receta, trabajos), en especial el reemplazo con expresión regular de fechas.

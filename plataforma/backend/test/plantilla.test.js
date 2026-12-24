@@ -25,3 +25,8 @@ test('la plantilla no depende de openssl para las claves internas', () => {
   assert.ok(!/openssl rand/.test(texto));
   assert.match(texto, /\/dev\/urandom/);
 });
+
+test('AbrirSSH viene en si por defecto (para instalar Superset con EC2 Instance Connect)', () => {
+  const texto = fs.readFileSync(path.join(CARPETA, 'centro-datos-bigdata-semanal.yaml'), 'utf8');
+  assert.match(texto, /  AbrirSSH:\n    Type: String\n    Default: 'si'/);
+});

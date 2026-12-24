@@ -12,7 +12,7 @@ Una sola EC2 **t3.large** (2 vCPU, 8 GB, disco de 30 GB, Amazon Linux 2023). Ah�
 ## Paso a paso
 1. En AWS Academy abre **Learner Lab** → **Start Lab** y entra a la consola con la región **N. Virginia (us-east-1)**.
 2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → `centro-datos-bigdata-semanal.yaml`.
-3. Nombre de la pila `centro-datos-semanal`. En **ClaveAcceso** escribe tu clave. En **AbrirSSH** elige **si** (lo necesitas para instalar Superset con EC2 Instance Connect). Deja lo demás igual.
+3. Nombre de la pila `centro-datos-semanal`. En **ClaveAcceso** escribe tu clave. **AbrirSSH** ya viene en **si**: déjalo así (lo necesitas para instalar Superset con EC2 Instance Connect). Deja lo demás igual.
 4. En *Stack failure options* elige **Preserve successfully provisioned resources**. No agregues roles. **Submit**.
 5. Espera **CREATE_COMPLETE** (8 a 15 minutos). En **Outputs** abre **UrlDashboard** (con `http://`).
 6. Pulsa **Ingresar clave**, escribe tu clave y **Comprobar acceso a S3**. Debe decir *Accesible*.
