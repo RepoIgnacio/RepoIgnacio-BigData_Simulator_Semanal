@@ -169,7 +169,7 @@ Resources:
           set -x
           fallo() { /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource Instancia --region ${AWS::Region}; exit 1; }
 
-          dnf install -y docker git aws-cfn-bootstrap || fallo
+          dnf install -y docker git aws-cfn-bootstrap openssl || fallo
           systemctl enable --now docker || fallo
           mkdir -p /usr/local/lib/docker/cli-plugins
           curl -fsSL https://github.com/docker/compose/releases/download/v2.29.7/docker-compose-linux-x86_64 \
@@ -179,11 +179,15 @@ Resources:
           git clone --depth 1 --branch ${RamaGit} ${RepositorioGit} /opt/centro-datos || fallo
           cd /opt/centro-datos/${CarpetaApp}
 
+          # Claves internas de la base (no las ve el estudiante). /dev/urandom no depende de ningún paquete.
+          aleatorio() { head -c 64 /dev/urandom | od -An -tx1 | tr -d " \n" | cut -c1-$1; }
+          CLAVE_DB=$(aleatorio 32); CLAVE_RO=$(aleatorio 24)
+          if [ -z "$CLAVE_DB" ] || [ -z "$CLAVE_RO" ]; then echo "No se pudieron generar las claves internas"; fallo; fi
           ANIO_DATOS_PARAM="${AnioDatos}"
           if [ "$ANIO_DATOS_PARAM" = "auto" ]; then ANIO_DATOS_PARAM=""; fi
           cat > .env <<EOF
-          POSTGRES_PASSWORD=$(openssl rand -hex 16)
-          SUPERSET_RO_PASSWORD=$(openssl rand -hex 12)
+          POSTGRES_PASSWORD=$CLAVE_DB
+          SUPERSET_RO_PASSWORD=$CLAVE_RO
           API_KEY=${ClaveAcceso}
           BUCKET_NAME=${Bucket}
           AWS_REGION=${AWS::Region}
