@@ -37,7 +37,7 @@ docker compose -f docker-compose.yml -f docker-compose.s3-local.yml up -d
 Abre `http://localhost`. Pruebas del backend: `cd backend && npm test` (necesita un PostgreSQL de prueba; ver `backend/test/helpers.js`).
 
 ## Despliegue en AWS
-Plantilla `cloudformation/centro-datos-semanal.yaml`. Clona el repositorio indicado en `RepositorioGit` y levanta la aplicación de la carpeta `CarpetaApp` (por defecto `plataforma`). Guía paso a paso: documento *0_Despliegue_Centro_de_Datos* y [`docs/guia_estudiante.md`](docs/guia_estudiante.md). Para desplegar Superset desde la consola, la pila debe crearse con `AbrirSSH = si`.
+Plantilla `cloudformation/centro-datos-bigdata-semanal.yaml`. Clona el repositorio indicado en `RepositorioGit` y levanta la aplicación de la carpeta `CarpetaApp` (por defecto `plataforma`). Guía paso a paso: documento *0_Despliegue_Centro_de_Datos* y [`docs/guia_estudiante.md`](docs/guia_estudiante.md). Para desplegar Superset desde la consola, la pila debe crearse con `AbrirSSH = si`.
 
 ## Códigos de desbloqueo
 `GET /api/sistema/fases` informa qué actividades están habilitadas y `POST /api/sistema/desbloquear` recibe el código (exige la clave de acceso). Mientras esté bloqueado, todas las rutas `/api/streaming/*` responden 423. El estado queda en la tabla `configuracion` y no se vuelve a bloquear. La aplicación solo contiene la clave pública de los docentes (`unlockingStreaming/claves_publicas`, montadas en el contenedor `backend`).
