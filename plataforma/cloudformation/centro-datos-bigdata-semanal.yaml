@@ -43,8 +43,8 @@ Parameters:
     Description: Con IP elastica la direccion del dashboard no cambia cuando el laboratorio detiene y reinicia la instancia.
   NombreParDeClaves:
     Type: String
-    Default: ''
-    Description: Opcional. Nombre del par de claves para conectarte por SSH (en el Learner Lab, vockey). Dejalo vacio si no lo necesitas.
+    Default: 'vockey'
+    Description: Par de claves para conectarte por SSH. Por defecto usa vockey, el par de claves del Learner Lab; puedes descargarlo en AWS Details de la plataforma AWS Academy (Download PEM o PPK).
   AbrirSSH:
     Type: String
     Default: 'si'
