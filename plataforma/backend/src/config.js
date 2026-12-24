@@ -33,7 +33,7 @@ module.exports = {
   supersetRo: {
     user: 'superset_ro',
     password: env.SUPERSET_RO_PASSWORD || '',
-    network: env.DOCKER_NETWORK || 'centro-datos_net',
+    network: env.DOCKER_NETWORK || 'centro-datos-semanal_net',
   },
   plataforma: env.PLATAFORMA || 'semanal',
   clavesPublicasDir: env.CLAVES_PUBLICAS_DIR || '/app/claves_publicas',

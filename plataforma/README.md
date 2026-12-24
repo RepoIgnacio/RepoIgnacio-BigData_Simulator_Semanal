@@ -34,7 +34,7 @@ docker compose up -d --build    # primera vez: el generador y la carga inicial d
 # para probar S3 sin AWS:
 docker compose -f docker-compose.yml -f docker-compose.s3-local.yml up -d
 ```
-Abre `http://localhost`. Pruebas del backend: `cd backend && npm test` (necesita un PostgreSQL de prueba; ver `backend/test/helpers.js`).
+Abre `http://localhost:8081` (el puerto `PUERTO_WEB` de tu `.env`; en AWS es el 80). Pruebas del backend: `cd backend && npm test` (necesita un PostgreSQL de prueba; ver `backend/test/helpers.js`).
 
 ## Despliegue en AWS
 Plantilla `cloudformation/centro-datos-bigdata-semanal.yaml`. Clona el repositorio indicado en `RepositorioGit` y levanta la aplicación de la carpeta `CarpetaApp` (por defecto `plataforma`). Guía paso a paso: documento *0_Despliegue_Centro_de_Datos* y [`docs/guia_estudiante.md`](docs/guia_estudiante.md). Para desplegar Superset desde la consola, la pila debe crearse con `AbrirSSH = si`.

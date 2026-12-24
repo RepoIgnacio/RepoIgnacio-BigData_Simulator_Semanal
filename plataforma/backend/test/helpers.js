@@ -31,7 +31,7 @@ function configPrueba() {
     kinesisStreamDefault: 'retail-stream',
     datosDir: DATOS_DIR,
     maxEventos: 200000,
-    supersetRo: { user: 'superset_ro', password: 'ro-pass', network: 'centro-datos_net' },
+    supersetRo: { user: 'superset_ro', password: 'ro-pass', network: 'centro-datos-semanal_net' },
     plataforma: 'semanal',
     clavesPublicasPem: [PAR.publicKey, PAR_DOCENTE2.publicKey].map((k) => k.export({ type: 'spki', format: 'pem' })),
     version: 'test',

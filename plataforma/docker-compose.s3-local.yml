@@ -1,21 +1,21 @@
 # Opcional, solo para probar en tu equipo SIN AWS: reemplaza a S3 por un servidor compatible (moto).
 #   docker compose -f docker-compose.yml -f docker-compose.s3-local.yml up -d --build
-# Ver lo exportado:  curl "http://localhost:5000/bucket-local?list-type=2"
+# Ver lo exportado:  curl "http://localhost:${PUERTO_S3_LOCAL:-5000}/bucket-local?list-type=2"
 services:
   s3local:
     image: motoserver/moto:latest
     environment:
       MOTO_PORT: 5000
     ports:
-      - "5000:5000"
-    networks: [centro-datos_net]
+      - "${PUERTO_S3_LOCAL:-5000}:5000"
+    networks: [centro-datos-semanal_net]
 
   s3local-init:
     image: curlimages/curl:latest
     depends_on: [s3local]
     entrypoint: >
       /bin/sh -c "until curl -sf -X PUT http://s3local:5000/bucket-local; do sleep 1; done; exit 0"
-    networks: [centro-datos_net]
+    networks: [centro-datos-semanal_net]
 
   backend:
     depends_on:

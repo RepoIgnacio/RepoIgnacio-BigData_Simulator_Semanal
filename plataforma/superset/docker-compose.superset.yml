@@ -1,5 +1,5 @@
 # Superset para la actividad de visualización.
-# Se une a la red del centro de datos (centro-datos_net), así llega a la base con el nombre "db".
+# Se une a la red del centro de datos (centro-datos-semanal_net), así llega a la base con el nombre "db".
 #
 #   cd /opt/centro-datos/plataforma/superset
 #   cp .env.example .env        (y cambia las claves)
@@ -14,7 +14,7 @@ services:
     image: superset-bigdata:4.1.1
     restart: unless-stopped
     ports:
-      - "8088:8088"
+      - "${PUERTO_SUPERSET:-8088}:8088"
     environment:
       SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?define SUPERSET_SECRET_KEY en .env}
       SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER:-admin}
@@ -38,12 +38,12 @@ services:
       timeout: 5s
       retries: 20
       start_period: 90s
-    networks: [centro-datos_net]
+    networks: [centro-datos-semanal_net]
 
 volumes:
   superset_home:
 
 networks:
-  centro-datos_net:
+  centro-datos-semanal_net:
     external: true
-    name: centro-datos_net
+    name: centro-datos-semanal_net

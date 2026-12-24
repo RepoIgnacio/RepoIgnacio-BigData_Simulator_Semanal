@@ -21,6 +21,9 @@ sudo docker compose -f docker-compose.superset.yml ps       # debe decir "health
 
 Abre `http://<IP de tu instancia>:8088` (la IP está en la salida *UrlSuperset* de CloudFormation). Usuario y clave: los de tu `.env`.
 
+> **En tu equipo**, con las dos plataformas levantadas a la vez, agrega `PUERTO_SUPERSET=8091` al `.env` de esta carpeta (la plataforma parcial usa el 8092) y abre `http://localhost:8091`. En AWS no hace falta: se usa el 8088.
+
+
 > La instancia recomendada es t3.large (8 GB). Con t3.medium puede quedar justa.
 
 ## 2. Conectar la base de datos
@@ -30,7 +33,7 @@ Abre `http://<IP de tu instancia>:8088` (la IP está en la salida *UrlSuperset* 
    La forma es: `postgresql+psycopg2://superset_ro:<clave>@db:5432/centro_datos`
 3. Pulsa **Test Connection** y luego **Connect**.
 
-El host es `db` porque Superset se une a la red Docker `centro-datos_net`.
+El host es `db` porque Superset se une a la red Docker `centro-datos-semanal_net`.
 
 ## 3. Qué puedes graficar
 | Vista | Para qué |
@@ -64,7 +67,7 @@ sudo docker compose -f docker-compose.superset.yml logs --tail 100 superset
 ```
 | Síntoma | Causa probable |
 |---|---|
-| `network centro-datos_net declared as external, but could not be found` | El centro de datos no está levantado. Inicia su pila: `cd /opt/centro-datos/plataforma && sudo docker compose up -d` |
+| `network centro-datos-semanal_net declared as external, but could not be found` | El centro de datos no está levantado. Inicia su pila: `cd /opt/centro-datos/plataforma && sudo docker compose up -d` |
 | *Could not load database driver: PostgresEngineSpec* | La imagen no se construyó con los drivers. Ejecuta `up -d --build` |
 | No carga la página | Espera 1 o 2 minutos tras iniciar, y confirma que el puerto 8088 está abierto en el grupo de seguridad |
 | Tu `INSERT` o `DELETE` falla | Es lo esperado: el usuario `superset_ro` solo lee |
