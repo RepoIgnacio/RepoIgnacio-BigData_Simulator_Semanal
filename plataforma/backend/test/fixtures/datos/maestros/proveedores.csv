@@ -1,0 +1,17 @@
+id_proveedor,nombre_proveedor,pais,plazo_entrega_dias
+PRV-001,Distribuidora Valle Verde S.A.,Chile,2
+PRV-002,Comercial Don Aurelio S.A.,Chile,1
+PRV-003,Alimentos Cumbre S.A.,Argentina,2
+PRV-004,Importadora Andina S.A.,Chile,1
+PRV-005,Agroindustrial Pehuén S.A.,Chile,2
+PRV-006,Logística Sol del Maule S.A.,Uruguay,2
+PRV-007,Distribuidora Maitén S.A.,Chile,3
+PRV-008,Comercial Cordillerano S.A.,Chile,5
+PRV-009,Alimentos Rapel S.A.,Argentina,4
+PRV-010,Importadora Pucará S.A.,Chile,5
+PRV-011,Agroindustrial Lican S.A.,Chile,1
+PRV-012,Logística Quillay S.A.,Uruguay,3
+PRV-013,Distribuidora Huilmo S.A.,Chile,3
+PRV-014,Comercial Copihue S.A.,Chile,3
+PRV-015,Alimentos Araucaria S.A.,Uruguay,2
+PRV-016,Importadora Los Aromos S.A.,Chile,5

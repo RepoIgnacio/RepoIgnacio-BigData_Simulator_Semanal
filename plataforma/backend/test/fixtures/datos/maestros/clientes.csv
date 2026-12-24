@@ -1,0 +1,301 @@
+id_cliente,rut,nombre,apellido,email,telefono,comuna,fecha_registro,segmento_fidelizacion
+C000001,48556554-K,Felipe,Flores Vásquez,felipe.flores0@example.com,+56936856447,Ñuñoa,2022-11-12,Plata
+C000002,47448172-7,Nicolás,Herrera González,nicolas.herrera1@example.com,+56996392378,Macul,2019-02-28,Bronce
+C000003,40747205-5,Eduardo,Castillo Pizarro,eduardo.castillo2@example.com,+56923455805,Pudahuel,2016-09-23,Bronce
+C000004,45391941-2,Héctor,Núñez Gutiérrez,hector.nunez3@example.com,+56920672376,Independencia,2018-01-18,Bronce
+C000005,42512542-7,Marcela,Torres Fernández,marcela.torres4@example.com,+56909467340,La Florida,2019-09-27,Bronce
+C000006,47563073-4,Carlos,Jara Pizarro,carlos.jara5@example.com,+56941847432,Antofagasta,2020-02-12,Bronce
+C000007,41396141-6,Javiera,Álvarez Castro,javiera.alvarez6@example.com,+56901535443,Las Condes,2017-11-02,Bronce
+C000008,42216961-K,Nicolás,López Cortés,nicolas.lopez7@example.com,+56988368435,La Serena,2023-07-09,Bronce
+C000009,40852774-0,Marco,Ramírez Castillo,marco.ramirez8@example.com,+56992203973,Osorno,2022-09-22,Plata
+C000010,44933474-4,Tomás,Soto Reyes,tomas.soto9@example.com,+56945626818,Macul,2019-11-06,Bronce
+C000011,47811652-7,Daniela,Rivera Espinoza,daniela.rivera10@example.com,+56974779553,Puente Alto,2018-03-09,Bronce
+C000012,43463174-2,Rodrigo,Núñez Torres,rodrigo.nunez11@example.com,+56986604545,Quilicura,2024-05-07,Bronce
+C000013,41813694-4,Marcela,Sepúlveda Soto,marcela.sepulveda12@example.com,+56953756636,La Serena,2016-10-14,Bronce
+C000014,45195565-9,Felipe,Núñez Núñez,felipe.nunez13@example.com,+56900554562,Coquimbo,2021-09-07,Bronce
+C000015,46527545-6,Francisca,Jara Reyes,francisca.jara14@example.com,+56919685232,Providencia,2016-05-13,Plata
+C000016,41784645-K,Marco,Araya Contreras,marco.araya15@example.com,+56928247715,Iquique,2017-06-26,Plata
+C000017,45209551-3,Pablo,Pizarro Hernández,pablo.pizarro16@example.com,+56938196086,Temuco,2024-12-09,Bronce
+C000018,40980060-2,Antonia,Castillo Espinoza,antonia.castillo17@example.com,+56970762158,La Serena,2017-01-06,Bronce
+C000019,42458156-9,Gonzalo,Hernández Álvarez,gonzalo.hernandez18@example.com,+56986708674,Chillán,2017-10-21,Bronce
+C000020,43670741-K,Eduardo,Reyes Castillo,eduardo.reyes19@example.com,+56971512388,Los Ángeles,2021-06-04,Bronce
+C000021,41092626-1,Claudia,Álvarez Jara,claudia.alvarez20@example.com,+56989085707,Pudahuel,2019-08-16,Oro
+C000022,48421722-K,Jorge,Contreras López,jorge.contreras21@example.com,+56993283141,Concepción,2021-12-30,Bronce
+C000023,42179440-5,Claudia,Figueroa Martínez,claudia.figueroa22@example.com,+56937622716,Iquique,2019-07-27,Bronce
+C000024,40356190-8,Felipe,Reyes Pizarro,felipe.reyes23@example.com,+56967985449,Ñuñoa,2019-05-10,Oro
+C000025,49843607-2,Vicente,Martínez Vásquez,vicente.martinez24@example.com,+56944510775,La Florida,2019-03-13,Oro
+C000026,40756131-7,Ignacio,Sánchez Gutiérrez,ignacio.sanchez25@example.com,+56948163181,Peñalolén,2022-12-06,Plata
+C000027,40128759-0,Sofía,Sánchez Tapia,sofia.sanchez26@example.com,+56961432483,Coquimbo,2017-05-25,Bronce
+C000028,41052218-7,Isidora,Soto Gómez,isidora.soto27@example.com,+56954961186,Maipú,2024-08-11,Plata
+C000029,48164097-0,Joaquín,Valenzuela Rivera,joaquin.valenzuela28@example.com,+56974551542,Los Ángeles,2018-06-29,Bronce
+C000030,49282188-8,Sofía,Núñez Gómez,sofia.nunez29@example.com,+56997743851,Arica,2022-08-11,Plata
+C000031,48638752-1,Javiera,Soto Ramírez,javiera.soto30@example.com,+56900552547,Ñuñoa,2021-10-06,Plata
+C000032,41951399-7,Javiera,Martínez Fuentes,javiera.martinez31@example.com,+56926785466,La Florida,2021-12-28,Plata
+C000033,40553190-9,Mauricio,Rojas Castillo,mauricio.rojas32@example.com,+56934395148,Talca,2024-07-15,Bronce
+C000034,44953927-3,Claudia,Muñoz Fuentes,claudia.munoz33@example.com,+56910611393,Santiago,2016-05-10,Oro
+C000035,40892812-5,Isidora,Fernández Silva,isidora.fernandez34@example.com,+56923468544,Chillán,2019-03-12,Oro
+C000036,40592734-9,Cristóbal,Rivera Vásquez,cristobal.rivera35@example.com,+56907335536,Talca,2022-10-28,Bronce
+C000037,47054214-4,Carolina,Herrera Cortés,carolina.herrera36@example.com,+56944194683,Iquique,2016-07-23,Bronce
+C000038,45744481-8,Carlos,Díaz Núñez,carlos.diaz37@example.com,+56959176695,Puente Alto,2016-04-01,Bronce
+C000039,49273830-1,Daniela,Jara Jara,daniela.jara38@example.com,+56972286103,Rancagua,2023-05-16,Plata
+C000040,45224213-3,Matías,Silva Araya,matias.silva39@example.com,+56936568490,San Bernardo,2016-09-19,Bronce
+C000041,48555593-5,Benjamín,Álvarez Pizarro,benjamin.alvarez40@example.com,+56902860792,Ñuñoa,2018-10-10,Bronce
+C000042,45826304-3,Tomás,Soto Araya,tomas.soto41@example.com,+56966214879,Valparaíso,2016-01-05,Bronce
+C000043,45566242-7,Daniela,Ramírez Gutiérrez,daniela.ramirez42@example.com,+56915635496,Santiago,2021-06-24,Oro
+C000044,44790710-0,Constanza,Valenzuela Fernández,constanza.valenzuela43@example.com,+56911486149,Quinta Normal,2017-05-20,Plata
+C000045,49835281-2,Fernanda,Rodríguez Pizarro,fernanda.rodriguez44@example.com,+56980628978,Osorno,2021-07-04,Bronce
+C000046,48801636-9,Rodrigo,Soto Gutiérrez,rodrigo.soto45@example.com,+56907892188,Las Condes,2017-12-20,Oro
+C000047,48885640-5,Gonzalo,Díaz López,gonzalo.diaz46@example.com,+56928426742,Santiago,2018-04-15,Oro
+C000048,49731150-0,Verónica,Díaz González,veronica.diaz47@example.com,+56941309141,Rancagua,2017-07-25,Bronce
+C000049,45834194-K,Nicolás,Jara Figueroa,nicolas.jara48@example.com,+56946510981,Maipú,2017-11-26,Plata
+C000050,41081425-0,Pablo,Gómez Araya,pablo.gomez49@example.com,+56982665017,Maipú,2019-05-03,Bronce
+C000051,44425865-9,Sebastián,Rivera Hernández,sebastian.rivera50@example.com,+56935305764,Las Condes,2021-09-15,Bronce
+C000052,40476716-K,Isidora,Sepúlveda Pizarro,isidora.sepulveda51@example.com,+56929972570,Macul,2024-01-23,Bronce
+C000053,43206352-6,Sofía,Araya Morales,sofia.araya52@example.com,+56916209465,Peñalolén,2024-04-14,Bronce
+C000054,46497752-K,Sofía,Soto Torres,sofia.soto53@example.com,+56991294925,Macul,2018-09-10,Oro
+C000055,45181537-7,Sofía,Tapia Fernández,sofia.tapia54@example.com,+56916318489,Quilicura,2017-12-10,Bronce
+C000056,41009226-3,Gonzalo,Cortés Pérez,gonzalo.cortes55@example.com,+56900812077,Santiago,2023-04-14,Bronce
+C000057,47363220-9,Vicente,Sepúlveda Contreras,vicente.sepulveda56@example.com,+56945399735,San Bernardo,2022-01-06,Plata
+C000058,45846108-2,Martina,Martínez Hernández,martina.martinez57@example.com,+56950600451,Iquique,2015-01-12,Bronce
+C000059,43082556-9,Mauricio,Fuentes Rodríguez,mauricio.fuentes58@example.com,+56928460896,Iquique,2017-08-05,Plata
+C000060,48472997-2,Cristóbal,López Torres,cristobal.lopez59@example.com,+56976313798,Quinta Normal,2015-01-30,Oro
+C000061,43319632-5,Marco,Díaz Sánchez,marco.diaz60@example.com,+56923435919,Viña del Mar,2020-02-24,Bronce
+C000062,41996189-2,Daniela,Rivera Gómez,daniela.rivera61@example.com,+56930638594,Peñalolén,2023-05-01,Bronce
+C000063,49075836-4,Pablo,Herrera Vásquez,pablo.herrera62@example.com,+56992370104,Recoleta,2021-04-07,Plata
+C000064,49971999-K,Diego,Cortés Pérez,diego.cortes63@example.com,+56982316616,Chillán,2019-12-31,Oro
+C000065,41109048-5,Héctor,Reyes Pizarro,hector.reyes64@example.com,+56921587358,Valparaíso,2020-12-05,Bronce
+C000066,41184791-8,Antonia,Cortés Muñoz,antonia.cortes65@example.com,+56973567081,Osorno,2017-01-26,Bronce
+C000067,47150020-8,Fernanda,Muñoz Sánchez,fernanda.munoz66@example.com,+56911332540,Independencia,2015-09-28,Bronce
+C000068,42113871-0,Nicolás,González Figueroa,nicolas.gonzalez67@example.com,+56964763015,Concepción,2020-05-13,Bronce
+C000069,40429178-5,Isidora,Figueroa Castillo,isidora.figueroa68@example.com,+56949884197,Concepción,2018-07-06,Bronce
+C000070,47476989-5,Felipe,Figueroa Castro,felipe.figueroa69@example.com,+56994630226,Puente Alto,2021-08-26,Bronce
+C000071,42701289-1,Gonzalo,Vásquez Álvarez,gonzalo.vasquez70@example.com,+56995583004,Puente Alto,2022-02-05,Bronce
+C000072,40539010-8,Catalina,Araya López,catalina.araya71@example.com,+56946404979,Talca,2020-09-17,Plata
+C000073,46551507-4,Constanza,Reyes Vásquez,constanza.reyes72@example.com,+56983815477,Rancagua,2019-12-24,Plata
+C000074,46765072-6,Jorge,Vásquez Flores,jorge.vasquez73@example.com,+56914837498,Valparaíso,2023-11-01,Bronce
+C000075,44110960-1,Daniela,Muñoz Carrasco,daniela.munoz74@example.com,+56997940877,Macul,2016-10-09,Plata
+C000076,49358470-7,Vicente,Espinoza Morales,vicente.espinoza75@example.com,+56913002211,Maipú,2021-10-05,Bronce
+C000077,47482528-0,Cristóbal,López Muñoz,cristobal.lopez76@example.com,+56911826103,Macul,2024-07-08,Plata
+C000078,40288740-0,Sofía,Araya Castro,sofia.araya77@example.com,+56933257354,Puente Alto,2018-12-12,Bronce
+C000079,49384435-0,Patricia,Rojas Gutiérrez,patricia.rojas78@example.com,+56975899457,Coquimbo,2016-05-18,Plata
+C000080,49502977-8,Diego,Pizarro Espinoza,diego.pizarro79@example.com,+56964129324,Quilicura,2023-07-02,Bronce
+C000081,41127496-9,Eduardo,Fernández Espinoza,eduardo.fernandez80@example.com,+56934044796,Quilicura,2015-12-20,Bronce
+C000082,43464932-3,Sofía,Pérez Fuentes,sofia.perez81@example.com,+56977816661,Temuco,2016-06-07,Bronce
+C000083,43159769-1,Catalina,Morales Ramírez,catalina.morales82@example.com,+56995770840,Quilicura,2016-07-13,Oro
+C000084,49494290-9,Andrés,Reyes Figueroa,andres.reyes83@example.com,+56939161236,Independencia,2021-03-07,Plata
+C000085,40193318-2,Marcela,Hernández Fernández,marcela.hernandez84@example.com,+56954747650,Valparaíso,2020-12-16,Plata
+C000086,43520880-0,Cristóbal,Torres Jara,cristobal.torres85@example.com,+56991659186,Antofagasta,2024-10-11,Plata
+C000087,40192738-7,Martina,Sánchez Soto,martina.sanchez86@example.com,+56926050046,Las Condes,2017-04-06,Bronce
+C000088,46357690-4,Patricia,Álvarez Vásquez,patricia.alvarez87@example.com,+56969226938,Peñalolén,2019-12-07,Oro
+C000089,43749176-3,Héctor,Núñez González,hector.nunez88@example.com,+56924971171,Temuco,2016-11-23,Bronce
+C000090,41218198-0,Carolina,Figueroa Contreras,carolina.figueroa89@example.com,+56984038043,Quinta Normal,2015-11-16,Plata
+C000091,48505790-0,Paula,Martínez Figueroa,paula.martinez90@example.com,+56936745640,La Florida,2023-04-20,Bronce
+C000092,46320860-3,Marcela,Castro Álvarez,marcela.castro91@example.com,+56989733627,Iquique,2023-06-11,Bronce
+C000093,49337200-9,Camila,Muñoz Hernández,camila.munoz92@example.com,+56954685415,Las Condes,2023-08-13,Bronce
+C000094,42405163-2,Fernanda,Reyes Rodríguez,fernanda.reyes93@example.com,+56922425270,Peñalolén,2018-07-20,Bronce
+C000095,42409747-0,Francisca,Flores Castillo,francisca.flores94@example.com,+56931747061,Antofagasta,2022-06-01,Bronce
+C000096,48313130-5,Felipe,Pizarro Tapia,felipe.pizarro95@example.com,+56922273592,Concepción,2016-10-18,Bronce
+C000097,47888117-7,Valentina,Rojas Vergara,valentina.rojas96@example.com,+56969334509,Pudahuel,2017-09-21,Bronce
+C000098,44893317-2,Daniela,Sánchez Araya,daniela.sanchez0@example.com,+56999170885,Iquique,2019-04-07,Bronce
+C000099,49137327-K,Ignacio,Martínez Ramírez,ignacio.martinez1@example.com,+56949940591,Ñuñoa,2019-03-05,Plata
+C000100,40113966-4,Andrés,Díaz Morales,andres.diaz2@example.com,+56909040527,La Florida,2019-03-29,Bronce
+C000101,49233764-1,Cristóbal,Gutiérrez Jara,cristobal.gutierrez3@example.com,+56981392247,Iquique,2015-02-17,Bronce
+C000102,48313735-4,Patricia,Cortés Reyes,patricia.cortes4@example.com,+56946497750,Ñuñoa,2020-10-15,Bronce
+C000103,47195217-6,Daniela,Soto Díaz,daniela.soto5@example.com,+56964536764,Coquimbo,2015-02-18,Plata
+C000104,40216221-K,Tomás,Sánchez Carrasco,tomas.sanchez6@example.com,+56918911537,Quinta Normal,2023-08-19,Bronce
+C000105,40534654-0,Marcela,Tapia Ramírez,marcela.tapia7@example.com,+56966133477,Peñalolén,2019-06-28,Bronce
+C000106,40807778-8,Marcela,Hernández Martínez,marcela.hernandez8@example.com,+56902298839,La Serena,2023-09-04,Plata
+C000107,42447992-6,Javiera,Tapia Álvarez,javiera.tapia9@example.com,+56947971418,Temuco,2015-10-18,Oro
+C000108,43926557-4,Sebastián,Fuentes Torres,sebastian.fuentes10@example.com,+56980562521,Peñalolén,2020-07-19,Bronce
+C000109,48270591-K,Javiera,Contreras Pérez,javiera.contreras11@example.com,+56983777237,La Florida,2024-12-03,Bronce
+C000110,49610326-2,Catalina,Contreras Herrera,catalina.contreras12@example.com,+56965202180,San Bernardo,2016-10-21,Bronce
+C000111,47298913-8,Claudia,Figueroa Castillo,claudia.figueroa13@example.com,+56927300511,Chillán,2021-08-12,Plata
+C000112,43405915-1,Camila,Rivera Soto,camila.rivera14@example.com,+56933998163,Antofagasta,2016-12-03,Plata
+C000113,42500049-7,Sofía,Sánchez Vergara,sofia.sanchez15@example.com,+56933864510,Rancagua,2015-06-20,Plata
+C000114,46691361-8,Jorge,Sepúlveda Castro,jorge.sepulveda16@example.com,+56941473738,La Serena,2021-01-19,Bronce
+C000115,46593468-9,Mauricio,Rivera Hernández,mauricio.rivera17@example.com,+56933823704,Peñalolén,2015-11-27,Plata
+C000116,45216184-2,Isidora,Gómez Rojas,isidora.gomez18@example.com,+56938277186,Macul,2022-06-10,Bronce
+C000117,44891805-K,Carolina,Carrasco Valenzuela,carolina.carrasco19@example.com,+56998957850,Chillán,2022-10-14,Bronce
+C000118,41082215-6,Joaquín,Pérez Rivera,joaquin.perez20@example.com,+56982714299,Coquimbo,2021-10-28,Plata
+C000119,44519169-8,Ignacio,Ramírez López,ignacio.ramirez21@example.com,+56937958988,Talca,2023-07-01,Bronce
+C000120,41021022-3,Carolina,Díaz Rivera,carolina.diaz22@example.com,+56956622805,La Serena,2021-11-25,Bronce
+C000121,43101752-0,Rodrigo,Herrera Fuentes,rodrigo.herrera23@example.com,+56929434026,Peñalolén,2020-01-21,Bronce
+C000122,44194019-K,Gonzalo,Reyes Reyes,gonzalo.reyes24@example.com,+56930446196,Viña del Mar,2015-03-26,Bronce
+C000123,43671137-9,Mauricio,Castro Gómez,mauricio.castro25@example.com,+56921734614,Santiago,2024-04-17,Plata
+C000124,48838674-3,Carolina,Herrera López,carolina.herrera26@example.com,+56955172885,San Bernardo,2015-06-06,Plata
+C000125,44692091-K,Felipe,Sánchez Castro,felipe.sanchez27@example.com,+56980622346,Peñalolén,2021-03-13,Bronce
+C000126,49602133-9,Verónica,Pizarro Carrasco,veronica.pizarro28@example.com,+56993834425,Santiago,2017-10-20,Bronce
+C000127,43096384-8,Sebastián,Tapia Figueroa,sebastian.tapia29@example.com,+56936558745,Coquimbo,2015-09-18,Bronce
+C000128,49986525-2,Marco,González Gómez,marco.gonzalez30@example.com,+56910178981,Independencia,2016-04-21,Plata
+C000129,46387992-3,Marcela,Álvarez Espinoza,marcela.alvarez31@example.com,+56990395921,Independencia,2022-01-04,Bronce
+C000130,47951064-4,Pablo,Herrera Rojas,pablo.herrera32@example.com,+56937669850,Los Ángeles,2019-01-24,Plata
+C000131,43549541-9,Ignacio,Tapia Jara,ignacio.tapia33@example.com,+56996205014,Las Condes,2016-12-29,Plata
+C000132,41312493-K,Pablo,Rojas Hernández,pablo.rojas34@example.com,+56933247993,Ñuñoa,2015-07-13,Plata
+C000133,45408690-2,Paula,Castillo Fuentes,paula.castillo35@example.com,+56970955861,San Bernardo,2020-04-24,Bronce
+C000134,44728645-9,Vicente,Sepúlveda Figueroa,vicente.sepulveda36@example.com,+56913095514,Coquimbo,2020-05-01,Bronce
+C000135,43503269-9,Valentina,Díaz Hernández,valentina.diaz37@example.com,+56908519728,San Bernardo,2019-05-14,Bronce
+C000136,47059304-0,Carlos,Silva Tapia,carlos.silva38@example.com,+56926776106,Independencia,2019-02-04,Bronce
+C000137,43714560-1,Isidora,Castillo Vásquez,isidora.castillo39@example.com,+56961708655,Puerto Montt,2023-09-13,Bronce
+C000138,44436550-1,Martina,Muñoz Núñez,martina.munoz40@example.com,+56971250455,La Florida,2017-11-13,Bronce
+C000139,42362512-0,Camila,Fuentes Martínez,camila.fuentes41@example.com,+56952169216,Los Ángeles,2020-06-29,Bronce
+C000140,46438190-2,Marco,Carrasco Silva,marco.carrasco42@example.com,+56962648605,Viña del Mar,2019-08-18,Plata
+C000141,43158381-K,Catalina,Vásquez Cortés,catalina.vasquez43@example.com,+56980526059,Coquimbo,2017-09-18,Plata
+C000142,46195807-9,Joaquín,Ramírez López,joaquin.ramirez44@example.com,+56908255998,Iquique,2022-03-14,Bronce
+C000143,43563407-9,Constanza,Vásquez Tapia,constanza.vasquez45@example.com,+56935478906,Viña del Mar,2023-09-23,Bronce
+C000144,41285696-1,Cristóbal,Álvarez Reyes,cristobal.alvarez46@example.com,+56941944733,Talca,2018-05-07,Plata
+C000145,41952211-2,Tomás,Pizarro Valenzuela,tomas.pizarro47@example.com,+56951022470,Coquimbo,2022-03-26,Plata
+C000146,46407796-0,Carolina,Cortés Díaz,carolina.cortes48@example.com,+56947220650,Los Ángeles,2024-05-03,Plata
+C000147,42739628-2,Valentina,Gutiérrez Jara,valentina.gutierrez49@example.com,+56934940416,Antofagasta,2022-07-21,Bronce
+C000148,46985030-7,Catalina,Herrera Valenzuela,catalina.herrera50@example.com,+56993985725,San Bernardo,2018-09-09,Plata
+C000149,48138817-1,Vicente,Pizarro Pizarro,vicente.pizarro51@example.com,+56920637861,Valparaíso,2023-10-18,Plata
+C000150,46351442-9,Héctor,Muñoz Vásquez,hector.munoz52@example.com,+56906742766,San Bernardo,2021-02-21,Bronce
+C000151,43633520-2,Matías,Pizarro Espinoza,matias.pizarro53@example.com,+56939150120,Valparaíso,2016-10-19,Plata
+C000152,46951770-5,Catalina,Valenzuela Vásquez,catalina.valenzuela54@example.com,+56963157357,Peñalolén,2017-01-04,Oro
+C000153,42365382-5,Carolina,Pizarro Hernández,carolina.pizarro55@example.com,+56930740051,Concepción,2016-02-20,Plata
+C000154,43642777-8,Ignacio,Herrera Gómez,ignacio.herrera56@example.com,+56945335403,Maipú,2019-04-18,Plata
+C000155,41894950-3,Cristóbal,Ramírez Espinoza,cristobal.ramirez57@example.com,+56913826907,Antofagasta,2018-03-02,Bronce
+C000156,46743652-K,Nicolás,Soto Fernández,nicolas.soto58@example.com,+56945492792,Chillán,2020-12-01,Bronce
+C000157,45048036-3,Cristóbal,Pizarro Vergara,cristobal.pizarro59@example.com,+56938004805,Puente Alto,2022-01-30,Plata
+C000158,41041438-4,Rodrigo,Sepúlveda Muñoz,rodrigo.sepulveda60@example.com,+56926500956,Macul,2018-11-22,Plata
+C000159,42099447-8,Verónica,Muñoz Herrera,veronica.munoz61@example.com,+56932822663,Puente Alto,2023-03-25,Oro
+C000160,48406325-7,Joaquín,Jara Silva,joaquin.jara62@example.com,+56980200236,Valparaíso,2019-06-20,Plata
+C000161,41030725-1,Héctor,Herrera Vásquez,hector.herrera63@example.com,+56953655651,Coquimbo,2017-08-30,Plata
+C000162,47858709-0,Francisca,Muñoz Espinoza,francisca.munoz64@example.com,+56905634349,Recoleta,2015-02-20,Bronce
+C000163,45654909-8,Francisca,Martínez Espinoza,francisca.martinez65@example.com,+56925886077,Viña del Mar,2019-02-01,Bronce
+C000164,49175811-2,Héctor,Morales Núñez,hector.morales66@example.com,+56976804981,Quinta Normal,2019-03-28,Oro
+C000165,41777119-0,Joaquín,Gutiérrez Tapia,joaquin.gutierrez67@example.com,+56929519323,Talca,2020-08-16,Bronce
+C000166,43480890-1,Sofía,Castillo López,sofia.castillo68@example.com,+56936405427,Pudahuel,2018-10-17,Plata
+C000167,40959744-0,Paula,Muñoz Rivera,paula.munoz69@example.com,+56905803151,Peñalolén,2019-11-16,Bronce
+C000168,41107291-6,Matías,Vergara Álvarez,matias.vergara70@example.com,+56901331073,Viña del Mar,2017-07-25,Bronce
+C000169,47070407-1,Francisca,Valenzuela Ramírez,francisca.valenzuela71@example.com,+56934344078,Chillán,2021-12-16,Bronce
+C000170,46327629-3,Pablo,Gutiérrez González,pablo.gutierrez72@example.com,+56977805577,Recoleta,2024-11-18,Bronce
+C000171,47177572-K,Jorge,Fernández Rivera,jorge.fernandez73@example.com,+56988877958,Coquimbo,2024-03-09,Bronce
+C000172,42038694-K,Pablo,Hernández Ramírez,pablo.hernandez74@example.com,+56902456350,La Serena,2022-08-11,Bronce
+C000173,42128455-5,Pablo,Silva Sepúlveda,pablo.silva75@example.com,+56958446438,Las Condes,2015-09-11,Plata
+C000174,46042412-7,Matías,Silva Figueroa,matias.silva76@example.com,+56926346535,Osorno,2022-05-27,Bronce
+C000175,46001341-0,Antonia,Rodríguez Vásquez,antonia.rodriguez77@example.com,+56944207404,Osorno,2018-03-14,Oro
+C000176,41130223-7,Catalina,González López,catalina.gonzalez78@example.com,+56971145927,Antofagasta,2017-02-09,Bronce
+C000177,48214179-K,Andrés,Muñoz Muñoz,andres.munoz79@example.com,+56916547569,Antofagasta,2023-02-15,Plata
+C000178,49343717-8,Nicolás,González Vergara,nicolas.gonzalez80@example.com,+56924594674,Osorno,2024-07-09,Bronce
+C000179,45318258-4,Javiera,Rivera Pérez,javiera.rivera81@example.com,+56926984877,La Serena,2018-01-16,Bronce
+C000180,43284541-9,Isidora,Gutiérrez Gutiérrez,isidora.gutierrez82@example.com,+56928218759,Independencia,2022-01-03,Plata
+C000181,49642435-2,Carlos,Fernández Sepúlveda,carlos.fernandez83@example.com,+56910348717,Chillán,2022-01-11,Bronce
+C000182,40541364-7,Antonia,Ramírez Hernández,antonia.ramirez84@example.com,+56983264322,La Florida,2015-06-24,Bronce
+C000183,45984597-6,Vicente,Reyes Álvarez,vicente.reyes85@example.com,+56958522166,Viña del Mar,2016-01-20,Bronce
+C000184,48748702-3,Felipe,Jara Gutiérrez,felipe.jara86@example.com,+56999813593,Las Condes,2017-02-21,Bronce
+C000185,44196383-1,Marco,Morales Sánchez,marco.morales87@example.com,+56964534027,Pudahuel,2024-02-08,Bronce
+C000186,49534363-4,Claudia,Silva Espinoza,claudia.silva88@example.com,+56989984963,Antofagasta,2015-11-27,Bronce
+C000187,49730766-K,Diego,Pérez Sánchez,diego.perez89@example.com,+56959517487,Las Condes,2023-12-02,Bronce
+C000188,43557078-K,Diego,Tapia Álvarez,diego.tapia90@example.com,+56998601421,Quinta Normal,2019-02-05,Bronce
+C000189,44451277-6,Mauricio,Valenzuela Valenzuela,mauricio.valenzuela91@example.com,+56918019788,Talca,2021-09-09,Plata
+C000190,42365026-5,Ignacio,Cortés Sepúlveda,ignacio.cortes92@example.com,+56921523466,Temuco,2018-10-22,Oro
+C000191,40850790-1,Sofía,Rivera Valenzuela,sofia.rivera93@example.com,+56904738554,Maipú,2023-07-07,Plata
+C000192,47349908-8,Andrés,Flores Álvarez,andres.flores94@example.com,+56955174056,Providencia,2023-10-02,Bronce
+C000193,49411483-6,Daniela,Valenzuela Espinoza,daniela.valenzuela95@example.com,+56956001970,Puente Alto,2018-03-19,Bronce
+C000194,49912025-7,Matías,Vergara Gutiérrez,matias.vergara96@example.com,+56926083310,Quinta Normal,2017-01-03,Bronce
+C000195,46120609-3,Pablo,Cortés Hernández,pablo.cortes0@example.com,+56938295696,Recoleta,2016-02-18,Bronce
+C000196,47377361-9,Javiera,Muñoz Contreras,javiera.munoz1@example.com,+56964898472,Chillán,2024-11-14,Plata
+C000197,40009146-3,Jorge,Carrasco Díaz,jorge.carrasco2@example.com,+56914081014,Maipú,2018-08-15,Bronce
+C000198,49663732-1,Tomás,Silva Figueroa,tomas.silva3@example.com,+56948147489,Valparaíso,2021-12-06,Bronce
+C000199,48460186-0,Patricia,Ramírez Núñez,patricia.ramirez4@example.com,+56999581143,Valparaíso,2024-04-27,Bronce
+C000200,40488923-0,Pablo,Rivera Rodríguez,pablo.rivera5@example.com,+56961278967,Independencia,2023-02-28,Bronce
+C000201,45187717-8,Carlos,Castillo Figueroa,carlos.castillo6@example.com,+56979498420,Viña del Mar,2019-02-12,Oro
+C000202,46000142-0,Cristóbal,Espinoza Pizarro,cristobal.espinoza7@example.com,+56929967795,La Serena,2021-11-07,Bronce
+C000203,40136709-8,Cristóbal,Morales Martínez,cristobal.morales8@example.com,+56927427707,Maipú,2019-08-22,Bronce
+C000204,44160265-0,Ignacio,Castro Álvarez,ignacio.castro9@example.com,+56914080203,Santiago,2021-09-04,Bronce
+C000205,47042714-0,Felipe,Vásquez Silva,felipe.vasquez10@example.com,+56949680321,Puerto Montt,2018-09-20,Plata
+C000206,45614095-5,Sofía,Flores Pérez,sofia.flores11@example.com,+56984830828,Quinta Normal,2019-06-22,Bronce
+C000207,48544732-6,Felipe,González Araya,felipe.gonzalez12@example.com,+56956685950,Talca,2016-07-16,Plata
+C000208,49602804-K,Pablo,Castro Rojas,pablo.castro13@example.com,+56985087732,Puente Alto,2016-02-03,Bronce
+C000209,45157918-5,Paula,Carrasco Torres,paula.carrasco14@example.com,+56995169621,Temuco,2017-05-07,Bronce
+C000210,46453990-5,Diego,Herrera Cortés,diego.herrera15@example.com,+56960859870,Ñuñoa,2017-10-20,Plata
+C000211,41448654-1,Martina,Jara Vásquez,martina.jara16@example.com,+56965908309,Talca,2020-02-07,Bronce
+C000212,49366907-9,Patricia,González Fuentes,patricia.gonzalez17@example.com,+56988626312,Macul,2017-08-02,Bronce
+C000213,48090491-5,Andrés,Sánchez Muñoz,andres.sanchez18@example.com,+56901118173,La Serena,2020-11-19,Bronce
+C000214,42356877-1,Benjamín,Díaz Sepúlveda,benjamin.diaz19@example.com,+56963724468,Peñalolén,2022-06-14,Plata
+C000215,43424260-6,Constanza,Rojas Rojas,constanza.rojas20@example.com,+56947365013,Antofagasta,2018-01-12,Bronce
+C000216,48896362-7,Catalina,Álvarez Vergara,catalina.alvarez21@example.com,+56967095472,Concepción,2019-04-22,Plata
+C000217,40929761-7,Ignacio,Pizarro Soto,ignacio.pizarro22@example.com,+56937767600,Arica,2021-06-30,Bronce
+C000218,42356538-1,Javiera,Pizarro González,javiera.pizarro23@example.com,+56911728170,Coquimbo,2017-02-06,Bronce
+C000219,41633495-1,Rodrigo,Gutiérrez López,rodrigo.gutierrez24@example.com,+56985656330,Ñuñoa,2021-02-18,Plata
+C000220,42271193-7,Héctor,Espinoza Araya,hector.espinoza25@example.com,+56929258402,Ñuñoa,2022-01-17,Bronce
+C000221,41986137-5,Nicolás,Rodríguez Rojas,nicolas.rodriguez26@example.com,+56990044229,Independencia,2023-04-24,Bronce
+C000222,49511942-4,Carolina,Sepúlveda González,carolina.sepulveda27@example.com,+56957119796,Los Ángeles,2021-08-23,Bronce
+C000223,41291454-6,Patricia,Vásquez Martínez,patricia.vasquez28@example.com,+56983482711,Arica,2019-12-02,Bronce
+C000224,48536610-5,Martina,Ramírez Carrasco,martina.ramirez29@example.com,+56987507727,Rancagua,2017-01-19,Plata
+C000225,49492253-3,Andrés,Sepúlveda Contreras,andres.sepulveda30@example.com,+56949816329,Pudahuel,2018-04-06,Bronce
+C000226,48692734-8,Valentina,Soto Araya,valentina.soto31@example.com,+56979051656,La Florida,2024-09-29,Bronce
+C000227,43183743-9,Andrés,Vergara González,andres.vergara32@example.com,+56909967774,Viña del Mar,2020-07-28,Bronce
+C000228,49352387-2,Valentina,Álvarez López,valentina.alvarez33@example.com,+56981832706,Quinta Normal,2023-12-08,Bronce
+C000229,49248731-7,Tomás,Núñez Vergara,tomas.nunez34@example.com,+56919753117,Independencia,2017-02-17,Bronce
+C000230,47616382-K,Héctor,Muñoz Herrera,hector.munoz35@example.com,+56974848939,Recoleta,2022-11-02,Oro
+C000231,47912082-K,Nicolás,López Valenzuela,nicolas.lopez36@example.com,+56993499660,Pudahuel,2017-12-31,Bronce
+C000232,46238432-7,Benjamín,Castillo Flores,benjamin.castillo37@example.com,+56951943124,Iquique,2017-08-13,Bronce
+C000233,45318107-3,Fernanda,Silva Castillo,fernanda.silva38@example.com,+56955323162,Antofagasta,2015-08-30,Bronce
+C000234,48078810-9,Carolina,Flores Castillo,carolina.flores39@example.com,+56909626010,Talca,2019-09-03,Bronce
+C000235,40087698-3,Vicente,Flores Reyes,vicente.flores40@example.com,+56935488288,Los Ángeles,2018-12-22,Bronce
+C000236,45805764-8,Jorge,Gutiérrez Araya,jorge.gutierrez41@example.com,+56955707904,La Florida,2023-01-15,Oro
+C000237,43452580-2,Carlos,Castro Pizarro,carlos.castro42@example.com,+56918136001,Temuco,2015-09-08,Bronce
+C000238,46623143-6,Joaquín,Hernández Pizarro,joaquin.hernandez43@example.com,+56929267640,Talca,2024-05-07,Bronce
+C000239,44384442-2,Claudia,López Martínez,claudia.lopez44@example.com,+56952445007,Rancagua,2015-06-15,Oro
+C000240,44627003-6,Felipe,Hernández Pérez,felipe.hernandez45@example.com,+56984396243,Independencia,2024-09-06,Bronce
+C000241,44939253-1,Marco,Álvarez Rivera,marco.alvarez46@example.com,+56946145635,Coquimbo,2023-02-14,Plata
+C000242,40443515-9,Felipe,Sepúlveda Fuentes,felipe.sepulveda47@example.com,+56952643585,Rancagua,2020-10-05,Bronce
+C000243,49659184-4,Isidora,González Fernández,isidora.gonzalez48@example.com,+56989542427,Recoleta,2016-01-14,Bronce
+C000244,43721640-1,Rodrigo,Jara Valenzuela,rodrigo.jara49@example.com,+56935657353,Los Ángeles,2018-01-04,Plata
+C000245,43467993-1,Fernanda,Figueroa Castillo,fernanda.figueroa50@example.com,+56984309538,Antofagasta,2018-09-10,Bronce
+C000246,43732212-0,Sebastián,Cortés Pizarro,sebastian.cortes51@example.com,+56978106272,Viña del Mar,2024-04-28,Bronce
+C000247,45370132-8,Carlos,Pizarro Vergara,carlos.pizarro52@example.com,+56916501531,Quilicura,2021-03-16,Bronce
+C000248,42111824-8,Mauricio,Muñoz Valenzuela,mauricio.munoz53@example.com,+56987367671,Iquique,2018-05-01,Bronce
+C000249,43513220-0,Carlos,Carrasco Fuentes,carlos.carrasco54@example.com,+56928936861,Ñuñoa,2021-09-03,Bronce
+C000250,42444061-2,Martina,Tapia Espinoza,martina.tapia55@example.com,+56988460319,Maipú,2022-02-17,Bronce
+C000251,43701488-4,Joaquín,Contreras Soto,joaquin.contreras56@example.com,+56978171199,Arica,2019-09-29,Plata
+C000252,42418590-6,Vicente,Morales Espinoza,vicente.morales57@example.com,+56931964075,Arica,2023-08-20,Bronce
+C000253,49151818-9,Sofía,Sánchez Vásquez,sofia.sanchez58@example.com,+56973321954,Temuco,2016-07-21,Bronce
+C000254,40598619-1,Francisca,Contreras Herrera,francisca.contreras59@example.com,+56993196995,La Serena,2020-08-13,Bronce
+C000255,43751391-0,Constanza,Araya Carrasco,constanza.araya60@example.com,+56974921010,Pudahuel,2021-06-16,Oro
+C000256,43462375-8,Pablo,Álvarez Jara,pablo.alvarez61@example.com,+56925546395,Las Condes,2024-12-11,Bronce
+C000257,44313428-K,Nicolás,Gómez Vergara,nicolas.gomez62@example.com,+56924349692,Las Condes,2019-04-22,Plata
+C000258,46315121-0,Luis,Fuentes Valenzuela,luis.fuentes63@example.com,+56973110728,Osorno,2017-03-02,Bronce
+C000259,40142323-0,Camila,Tapia Hernández,camila.tapia64@example.com,+56979370741,Puente Alto,2021-01-19,Plata
+C000260,41337237-2,Paula,Flores Fernández,paula.flores65@example.com,+56907898878,Talca,2016-10-03,Plata
+C000261,46597563-6,Vicente,Castillo Sepúlveda,vicente.castillo66@example.com,+56954249019,Peñalolén,2018-04-15,Plata
+C000262,46005222-K,Eduardo,Carrasco Gutiérrez,eduardo.carrasco67@example.com,+56932618799,Quinta Normal,2019-08-15,Bronce
+C000263,42032076-0,Sebastián,Sánchez Castillo,sebastian.sanchez68@example.com,+56995391190,La Florida,2022-10-01,Plata
+C000264,44271983-7,Benjamín,Tapia Contreras,benjamin.tapia69@example.com,+56913384386,Valparaíso,2024-08-07,Plata
+C000265,47270018-9,Patricia,Sepúlveda Hernández,patricia.sepulveda70@example.com,+56990643443,Valparaíso,2015-09-13,Plata
+C000266,44510526-0,Verónica,Herrera Figueroa,veronica.herrera71@example.com,+56979120594,Independencia,2018-10-16,Bronce
+C000267,40404192-4,Marcela,Espinoza Núñez,marcela.espinoza72@example.com,+56988681228,Las Condes,2021-06-30,Bronce
+C000268,46741249-3,Paula,Rodríguez Núñez,paula.rodriguez73@example.com,+56998845582,Viña del Mar,2023-05-03,Oro
+C000269,41365511-0,Luis,Fernández Hernández,luis.fernandez74@example.com,+56935529342,Independencia,2020-02-19,Bronce
+C000270,48365417-0,Sofía,Jara Gutiérrez,sofia.jara75@example.com,+56905808019,Chillán,2020-12-22,Bronce
+C000271,47703613-9,Nicolás,Rodríguez Tapia,nicolas.rodriguez76@example.com,+56974017136,Los Ángeles,2017-09-04,Bronce
+C000272,42000987-9,Nicolás,Tapia Rojas,nicolas.tapia77@example.com,+56984357953,La Florida,2021-09-22,Bronce
+C000273,42447055-4,Isidora,Fuentes Valenzuela,isidora.fuentes78@example.com,+56902208211,Ñuñoa,2021-10-20,Bronce
+C000274,40238460-3,Nicolás,Tapia Torres,nicolas.tapia79@example.com,+56957153959,Concepción,2017-05-10,Oro
+C000275,46242726-3,Daniela,Tapia Torres,daniela.tapia80@example.com,+56901911198,La Serena,2021-12-30,Bronce
+C000276,45512518-9,Pablo,Flores Gutiérrez,pablo.flores81@example.com,+56902064521,Temuco,2015-12-01,Bronce
+C000277,49029105-9,Pablo,Hernández Valenzuela,pablo.hernandez82@example.com,+56903289014,La Serena,2023-12-08,Bronce
+C000278,46051438-K,Diego,Martínez Tapia,diego.martinez83@example.com,+56944777399,Coquimbo,2022-09-27,Bronce
+C000279,48278242-6,Verónica,Martínez Sepúlveda,veronica.martinez84@example.com,+56909131044,Santiago,2021-10-16,Plata
+C000280,47035631-6,Fernanda,Herrera Rodríguez,fernanda.herrera85@example.com,+56902110246,Peñalolén,2018-05-28,Bronce
+C000281,48880059-0,Ignacio,Silva Rivera,ignacio.silva86@example.com,+56923138526,La Serena,2017-03-22,Bronce
+C000282,46586466-4,Mauricio,Figueroa Soto,mauricio.figueroa87@example.com,+56984875805,Coquimbo,2018-07-25,Bronce
+C000283,47556976-8,Marcela,Vergara Valenzuela,marcela.vergara88@example.com,+56913846909,Providencia,2023-01-30,Plata
+C000284,43733591-5,Francisca,González Sánchez,francisca.gonzalez89@example.com,+56948719851,La Florida,2023-02-15,Bronce
+C000285,49777624-4,Carolina,Fuentes Silva,carolina.fuentes90@example.com,+56946362354,Temuco,2016-07-05,Bronce
+C000286,48972825-7,Carolina,Castillo Álvarez,carolina.castillo91@example.com,+56939084985,Temuco,2018-04-01,Bronce
+C000287,42779918-2,Andrés,Vergara Jara,andres.vergara92@example.com,+56992539161,La Serena,2020-07-30,Bronce
+C000288,40281040-8,Andrés,González Rodríguez,andres.gonzalez93@example.com,+56939939534,Arica,2021-11-14,Plata
+C000289,43616532-3,Catalina,Flores Rivera,catalina.flores94@example.com,+56988529304,Ñuñoa,2017-12-11,Bronce
+C000290,41075984-5,Javiera,López Castillo,javiera.lopez95@example.com,+56924832516,San Bernardo,2020-10-29,Plata
+C000291,47788268-4,Felipe,Hernández Sepúlveda,felipe.hernandez96@example.com,+56923563558,Arica,2017-08-20,Bronce
+C000292,46382506-8,Gonzalo,Martínez Contreras,gonzalo.martinez0@example.com,+56956982827,Los Ángeles,2023-02-09,Bronce
+C000293,48055354-3,Catalina,Jara Castillo,catalina.jara1@example.com,+56948823579,Temuco,2023-05-30,Bronce
+C000294,40248061-0,Benjamín,Flores Sánchez,benjamin.flores2@example.com,+56945862446,Providencia,2021-07-24,Plata
+C000295,42485577-4,Eduardo,Cortés Espinoza,eduardo.cortes3@example.com,+56934924737,Recoleta,2017-08-20,Bronce
+C000296,46152623-3,Javiera,Gómez Carrasco,javiera.gomez4@example.com,+56988309363,Chillán,2019-03-26,Plata
+C000297,45829168-3,Antonia,Ramírez Gutiérrez,antonia.ramirez5@example.com,+56901301666,Pudahuel,2022-04-01,Oro
+C000298,41430933-K,Patricia,Gutiérrez Tapia,patricia.gutierrez6@example.com,+56949808876,Puente Alto,2020-12-06,Plata
+C000299,49863191-6,Daniela,Araya Núñez,daniela.araya7@example.com,+56955347693,La Florida,2024-10-28,Bronce
+C000300,41527559-5,Daniela,González Torres,daniela.gonzalez8@example.com,+56912126629,San Bernardo,2019-09-19,Bronce

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procesamiento batch · Centro de datos Asignatura Big Data</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="interior">
+      <div class="marca">
+        <p class="sobretitulo">Centro de datos Asignatura Big Data</p>
+        <h1>Actividad procesamiento batch</h1>
+      </div>
+      <img class="logo" src="img/logo-duoc.png" alt="Duoc UC">
+    </div>
+  </header>
+  <div class="barra-sitio">
+    <div class="interior">
+      <nav class="migas" aria-label="Ubicación"><a href="index.html">Inicio</a><span>›</span><strong>Procesamiento batch</strong><span>·</span><a href="streaming.html">Ir a streaming</a></nav>
+      <div class="estado-clave" id="estado-clave"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="tarjeta" aria-labelledby="caso">
+      <h2 id="caso">El caso: Cordillera Retail y su stock</h2>
+      <p>Cordillera Retail es una cadena de supermercados con <strong>tiendas físicas y una tienda online</strong>. Hoy la gerencia revisa ventas e inventario en planillas semanales, y decide tarde: se agotan productos que más se venden y se acumulan los que casi nadie compra.</p>
+      <div class="recuadro"><strong>Pregunta guía:</strong> ¿qué productos se venden más y cuáles menos, y dónde faltó o sobró stock durante enero a abril de 2025?</div>
+      <div class="cuadricula c2">
+        <div>
+          <h3>Qué contiene el lote</h3>
+          <ul>
+            <li><strong>Ventas:</strong> una línea por producto vendido en cada ticket del punto de venta. Un archivo CSV por mes.</li>
+            <li><strong>Inventario:</strong> el stock de cada producto en cada tienda al cierre de cada día. Un archivo CSV por mes.</li>
+            <li><strong>Maestros:</strong> productos, tiendas, proveedores, clientes y los parámetros de stock (punto de reorden y stock objetivo).</li>
+            <li><strong>Reseñas:</strong> opiniones de clientes en texto libre, un dato no estructurado.</li>
+          </ul>
+          <div class="nota">Los archivos llegan <strong>como los entrega el sistema fuente</strong>, con los problemas de calidad de un sistema real. Detectarlos y tratarlos es parte del trabajo (actividad 2.2.2): aquí no se corrigen.</div>
+        </div>
+        <div>
+          <h3>Qué harás en las actividades</h3>
+          <ol class="pasos">
+            <li><strong>Actividad 1 "Ingesta":</strong> dejar el lote en tu zona <code>raw</code> de Amazon S3. <span class="guia">Guía 2.1.2</span></li>
+            <li><strong>Actividad 2 "Transformación y calidad":</strong> perfilar, limpiar y validar los datos con Glue DataBrew y Glue ETL. <span class="guia">Guía 2.2.2</span></li>
+            <li><strong>Actividad 3 "Data lake":</strong> organizar las zonas, catalogar con Glue y consultar con Athena. <span class="guia">Guía 2.4.2</span></li>
+            <li><strong>Actividad 4 "Visualización":</strong> desplegar Superset y construir el tablero de ventas y stock. <span class="guia">Guía 2.6.2</span></li>
+            <li><strong>Actividad integradora "Procesamiento batch de Cordillera Retail":</strong> procesar los cuatro meses con Glue ETL, catalogar, consultar y recomendar con un tablero.</li>
+          </ol>
+          <p class="pequeno">Lo que construyas aquí es la base de la actividad de streaming: ahí las ventas llegarán en tiempo real y las compararás con el histórico.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="arq">
+      <h2 id="arq">Recorrido de los datos</h2>
+      <div class="recorrido" role="img" aria-label="Centro de datos, Amazon S3 zona raw, Glue DataBrew o Glue ETL, Amazon S3 zona curated, Glue Crawler y Data Catalog, Amazon Athena, Superset">
+        <div class="paso origen"><strong>Centro de datos</strong><span>esta página</span></div><div class="flecha">›</div>
+        <div class="paso almacen"><strong>Amazon S3</strong><span>export_batch / raw</span></div><div class="flecha">›</div>
+        <div class="paso proceso"><strong>DataBrew y Glue ETL</strong><span>calidad y transformación</span></div><div class="flecha">›</div>
+        <div class="paso almacen"><strong>Amazon S3</strong><span>curated (Parquet)</span></div><div class="flecha">›</div>
+        <div class="paso proceso"><strong>Glue Crawler y Catalog</strong><span>esquema</span></div><div class="flecha">›</div>
+        <div class="paso proceso"><strong>Amazon Athena</strong><span>consultas SQL</span></div><div class="flecha">›</div>
+        <div class="paso visual"><strong>Superset</strong><span>tablero</span></div>
+      </div>
+    </section>
+
+    <section class="tarjeta verde" aria-labelledby="datos">
+      <h2 id="datos">Datos disponibles</h2>
+      <div class="cuadricula c4">
+        <div class="indicador"><div class="valor" id="k-ventas">...</div><div class="nombre">Líneas de venta</div></div>
+        <div class="indicador"><div class="valor" id="k-inventario">...</div><div class="nombre">Filas de inventario</div></div>
+        <div class="indicador verde"><div class="valor" id="k-resenas">...</div><div class="nombre">Reseñas</div></div>
+        <div class="indicador amarillo"><div class="valor" id="k-agregados">...</div><div class="nombre">Registros agregados por ti</div></div>
+        <div class="indicador"><div class="valor" id="k-productos">...</div><div class="nombre">Productos</div></div>
+        <div class="indicador"><div class="valor" id="k-tiendas">...</div><div class="nombre">Tiendas</div></div>
+        <div class="indicador"><div class="valor" id="k-clientes">...</div><div class="nombre">Clientes (con datos personales)</div></div>
+        <div class="indicador"><div class="valor" id="k-parametros">...</div><div class="nombre">Parámetros de stock</div></div>
+      </div>
+      <h3>Archivos del lote</h3>
+      <div class="tabla-wrap"><table>
+        <thead><tr><th>Archivo</th><th>Dato</th><th class="num">Filas</th></tr></thead>
+        <tbody id="tb-archivos"></tbody>
+      </table></div>
+    </section>
+
+    <section class="tarjeta amarilla" aria-labelledby="exportar">
+      <h2 id="exportar">Extraer datos batch</h2>
+      <p>El archivo queda en el bucket de S3 de tu plataforma semanal (<code id="info-bucket">...</code>), dentro de <code>export_batch/</code>. Cada exportación reemplaza el archivo anterior de su carpeta.</p>
+      <div class="fila-botones">
+        <button type="button" class="amarillo" id="btn-todo">Exportar todo el lote (CSV)</button>
+      </div>
+      <p class="pequeno">O elige un conjunto:</p>
+      <div class="fila-botones">
+        <button type="button" class="secundario" data-exp="ventas">Solo ventas</button>
+        <button type="button" class="secundario" data-exp="inventario">Solo inventario</button>
+        <button type="button" class="secundario" data-exp="resenas">Solo reseñas</button>
+        <button type="button" class="secundario" data-exp="maestros" data-formato="csv">Maestros en CSV</button>
+        <button type="button" class="secundario" data-exp="maestros" data-formato="parquet">Maestros en Parquet</button>
+      </div>
+      <div id="resultado-export"></div>
+      <h3>Carpetas que se crean en el bucket de tu plataforma semanal</h3>
+      <div class="tabla-wrap libre"><table>
+        <thead><tr><th>Ruta</th><th>Contenido</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">export_batch/ventas/ventas_AAAA-MM.csv</td><td>Un archivo por mes. Si agregas ventas, también <code>ventas_agregadas.csv</code></td></tr>
+          <tr><td class="mono">export_batch/inventario/inventario_AAAA-MM.csv</td><td>Un archivo por mes</td></tr>
+          <tr><td class="mono">export_batch/resenas/resenas_AAAA-MM.jsonl</td><td>Una reseña por línea, en JSON. Si agregas reseñas, también <code>resenas_agregadas.jsonl</code></td></tr>
+          <tr><td class="mono">export_batch/productos/productos.csv</td><td>Y lo mismo para <code>tiendas</code>, <code>proveedores</code>, <code>parametros_stock</code> y <code>clientes</code>: una carpeta por tabla</td></tr>
+          <tr><td class="mono">export_batch/parquet/&lt;tabla&gt;/&lt;tabla&gt;.parquet</td><td>Los maestros en formato Parquet</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Historial de exportaciones</h3>
+      <div class="tabla-wrap"><table>
+        <thead><tr><th>Fecha (UTC)</th><th>Archivo</th><th>Formato</th><th class="num">Filas</th><th>Ubicación en S3</th></tr></thead>
+        <tbody id="tb-historial"></tbody>
+      </table></div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="ultimos">
+      <h2 id="ultimos">Últimos 10 registros de la base</h2>
+      <p>Así sabes qué datos tienes almacenados. Los registros más nuevos aparecen primero.</p>
+      <div class="selector-dataset" id="selector" role="group" aria-label="Conjunto de datos"></div>
+      <div class="tabla-wrap ancha"><table>
+        <thead id="th-ultimos"></thead>
+        <tbody id="tb-ultimos"></tbody>
+      </table></div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="agregar">
+      <h2 id="agregar">Agregar más datos</h2>
+      <p>Puedes sumar registros a la base. Quedan en archivos propios (<code>ventas_agregadas.csv</code> y <code>resenas_agregadas.jsonl</code>) en la siguiente exportación.</p>
+      <h3>Una venta</h3>
+      <form class="formulario" id="frm-venta" autocomplete="off">
+        <div><label for="v-tienda">Tienda</label><select id="v-tienda" required></select></div>
+        <div class="ancho"><label for="v-producto">Producto (código o nombre)</label><input id="v-producto" list="lista-productos" required placeholder="SKU-00001" pattern="SKU-\d{5}"><datalist id="lista-productos"></datalist></div>
+        <div><label for="v-cantidad">Cantidad</label><input id="v-cantidad" type="number" min="1" max="1000" value="1" required></div>
+        <div><label for="v-precio">Precio unitario (vacío = precio de lista)</label><input id="v-precio" type="number" min="1"></div>
+        <div><label for="v-desc">Descuento %</label><input id="v-desc" type="number" min="0" max="100" value="0"></div>
+        <div><label for="v-pago">Medio de pago</label><select id="v-pago"><option>Débito</option><option>Crédito</option><option>Efectivo</option><option>Transferencia</option></select></div>
+        <div><label for="v-cliente">Cliente (opcional)</label><input id="v-cliente" placeholder="C000001" pattern="C\d{6}"></div>
+        <div class="todo fila-botones"><button type="submit" class="amarillo">Agregar venta</button><span class="pequeno">La fecha es la de ahora. El ticket y la línea se generan solos.</span></div>
+      </form>
+
+      <h3>Una reseña (dato no estructurado)</h3>
+      <form class="formulario" id="frm-resena" autocomplete="off">
+        <div><label for="r-tienda">Tienda</label><select id="r-tienda" required></select></div>
+        <div><label for="r-producto">Producto</label><input id="r-producto" list="lista-productos" required placeholder="SKU-00001" pattern="SKU-\d{5}"></div>
+        <div><label for="r-punt">Puntuación</label><select id="r-punt"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+        <div class="todo"><label for="r-texto">Comentario</label><textarea id="r-texto" maxlength="1000" required placeholder="Ejemplo: Siempre que vengo está agotado."></textarea></div>
+        <div class="todo fila-botones"><button type="submit" class="amarillo">Agregar reseña</button></div>
+      </form>
+
+      <h3>Volver al lote original</h3>
+      <div class="fila-botones">
+        <button type="button" class="peligro" id="btn-restablecer">Eliminar lo que agregué</button>
+        <span class="pequeno">Borra las ventas y reseñas agregadas. El lote original no se toca.</span>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="superset">
+      <h2 id="superset">Conexión para la visualización con Superset</h2>
+      <div id="bloque-superset"></div>
+    </section>
+  </main>
+  <footer class="pie"><span class="firma"><strong>Desarrollado por Ignacio Pastenet</strong><br>Docente y Coordinador de Línea Cloud<br>Duoc UC · BIY7131 Big Data</span><a href="index.html">Volver al Centro de datos</a></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/batch.js"></script>
+</body>
+</html>

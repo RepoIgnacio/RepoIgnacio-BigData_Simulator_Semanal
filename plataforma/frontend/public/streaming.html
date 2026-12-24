@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procesamiento streaming · Centro de datos Asignatura Big Data</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="interior">
+      <div class="marca">
+        <p class="sobretitulo">Centro de datos Asignatura Big Data</p>
+        <h1>Actividad procesamiento streaming</h1>
+      </div>
+      <img class="logo" src="img/logo-duoc.png" alt="Duoc UC">
+    </div>
+  </header>
+  <div class="barra-sitio">
+    <div class="interior">
+      <nav class="migas" aria-label="Ubicación"><a href="index.html">Inicio</a><span>›</span><strong>Procesamiento streaming</strong><span>·</span><a href="batch.html">Ir a batch</a></nav>
+      <div class="estado-clave" id="estado-clave"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="tarjeta" aria-labelledby="caso">
+      <h2 id="caso">El caso: Cordillera Retail, ahora en tiempo real</h2>
+      <p>Con el histórico ya procesado, la gerencia hace una nueva pregunta: <strong>¿qué productos están por agotarse en este momento?</strong> Una planilla semanal no alcanza. Las ventas de cada tienda y los movimientos de inventario llegan como eventos, y tu equipo debe procesarlos, almacenarlos y mostrarlos mientras ocurren.</p>
+      <div class="recuadro"><strong>Pregunta guía:</strong> ¿en qué tiendas y productos el stock llegó al punto de reorden o se agotó, y cuánto vendían históricamente?</div>
+      <div class="cuadricula c2">
+        <div>
+          <h3>Qué eventos llegan</h3>
+          <ul>
+            <li><code>venta_pos</code>: una línea vendida en un ticket (tienda, producto, cantidad, precio, medio de pago).</li>
+            <li><code>movimiento_inventario</code>: un cambio de stock (<code>venta</code>, <code>reposicion</code>, <code>merma</code> o <code>quiebre</code>) con el <code>stock_resultante</code>.</li>
+            <li>Cada evento trae <code>ts_evento</code> (cuándo ocurrió) e <code>ingesta_utc</code> (cuándo entró a tu sistema).</li>
+            <li>El stock parte del valor con que terminó el histórico batch, y los parámetros de reorden son los que ya exportaste.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Qué harás en las actividades</h3>
+          <ol class="pasos">
+            <li><strong>Actividad 1 "Ingesta":</strong> un productor en CloudShell lee los eventos de este centro de datos y los envía a Kinesis Data Streams. <span class="guia">Guía 3.1.1</span></li>
+            <li><strong>Actividad 2 "Procesamiento y almacenamiento":</strong> una función Lambda valida y transforma; Firehose entrega a S3. <span class="guia">Guía 3.2.2</span></li>
+            <li><strong>Actividad 3 "Visualización":</strong> Glue y Athena depuran las repeticiones y cruzan el stock con los parámetros del batch; un panel en Superset marca los productos en riesgo. <span class="guia">Guía 3.3.2</span></li>
+            <li><strong>Actividad integradora "Procesamiento streaming de Cordillera Retail":</strong> una promoción de punta a punta, desde el evento hasta la recomendación de reposición.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="arq">
+      <h2 id="arq">Recorrido de los eventos</h2>
+      <div class="recorrido" role="img" aria-label="Centro de datos, productor en CloudShell, Kinesis Data Streams, Firehose con Lambda, Amazon S3, Glue Crawler, Athena y Superset">
+        <div class="paso origen"><strong>Centro de datos</strong><span>feed de eventos</span></div><div class="flecha">›</div>
+        <div class="paso proceso"><strong>Productor</strong><span>CloudShell · Python</span></div><div class="flecha">›</div>
+        <div class="paso proceso"><strong>Kinesis Data Streams</strong><span>retail-stream</span></div><div class="flecha">›</div>
+        <div class="paso proceso"><strong>Firehose + Lambda</strong><span>valida y transforma</span></div><div class="flecha">›</div>
+        <div class="paso almacen"><strong>Amazon S3</strong><span>processed</span></div><div class="flecha">›</div>
+        <div class="paso proceso"><strong>Glue y Athena</strong><span>catálogo y SQL</span></div><div class="flecha">›</div>
+        <div class="paso visual"><strong>Superset</strong><span>panel</span></div>
+      </div>
+    </section>
+
+    <section class="tarjeta verde" aria-labelledby="estado">
+      <h2 id="estado">Estado del flujo</h2>
+      <div class="cuadricula c4">
+        <div class="indicador"><div class="valor chico" id="s-modo">...</div><div class="nombre">Fuente de eventos</div></div>
+        <div class="indicador verde"><div class="valor" id="s-total">...</div><div class="nombre">Eventos en la base</div></div>
+        <div class="indicador"><div class="valor chico" id="s-tipos">...</div><div class="nombre">Ventas · Movimientos</div></div>
+        <div class="indicador amarillo"><div class="valor" id="s-publicados">...</div><div class="nombre">Publicados en Kinesis</div></div>
+        <div class="indicador amarillo"><div class="valor" id="s-critico">...</div><div class="nombre">Productos con stock crítico</div></div>
+        <div class="indicador"><div class="valor" id="s-quiebre">...</div><div class="nombre">En quiebre (stock 0)</div></div>
+        <div class="indicador"><div class="valor chico" id="s-ultimo">...</div><div class="nombre">Último evento (UTC)</div></div>
+      </div>
+      <div id="aviso-error"></div>
+    </section>
+
+    <section class="tarjeta amarilla" aria-labelledby="control">
+      <h2 id="control">Fuente de eventos</h2>
+      <form class="formulario" id="frm-fuente" autocomplete="off">
+        <div class="ancho">
+          <label for="c-modo">Fuente</label>
+          <select id="c-modo"><option value="detenido">Detenida</option><option value="simulador">Simulador de ventas y movimientos</option></select>
+        </div>
+        <div><label for="c-eps">Líneas de venta por segundo</label><input id="c-eps" type="number" min="0.1" max="50" step="0.1" value="5"></div>
+        <div><label for="c-demora">Reposición tarda (segundos)</label><input id="c-demora" type="number" min="5" max="600" value="60"></div>
+        <div>
+          <label for="c-escenario">Escenario</label>
+          <select id="c-escenario"><option value="normal">Normal</option><option value="promo">Promoción: 5 productos se disparan</option></select>
+        </div>
+        <div class="ancho"><label class="opcion" for="c-defectos"><input id="c-defectos" type="checkbox"> Incluir eventos con defectos</label></div>
+        <div class="todo"><label class="opcion" for="c-publicar"><input id="c-publicar" type="checkbox"> Publicar los eventos en Kinesis desde esta aplicación (opcional)</label></div>
+        <div class="ancho"><label for="c-stream">Nombre del flujo de Kinesis</label><input id="c-stream" value="retail-stream"></div>
+        <div><label for="c-region">Región</label><input id="c-region" value="us-east-1"></div>
+        <div class="fila-botones" style="align-self:end">
+          <button type="submit" class="amarillo">Aplicar</button>
+          <button type="button" class="secundario" id="btn-kinesis">Comprobar flujo</button>
+        </div>
+      </form>
+      <div class="nota">
+        <strong>Lo habitual:</strong> inicia el simulador aquí y ejecuta el productor desde CloudShell (más abajo): él lee estos eventos y los envía a <em>tu</em> flujo de Kinesis. La publicación directa desde esta aplicación es una alternativa para probar.<br>
+        <strong>Promoción:</strong> unos pocos productos se venden muchísimo más; verás cómo el stock llega al punto de reorden y aparecen los quiebres.<br>
+        <strong>Eventos con defectos:</strong> precios negativos, cantidades en cero, productos inexistentes, líneas repetidas y stock negativo. Tu Lambda y tu consulta de Athena deben tratarlos.
+      </div>
+      <div id="resultado-kinesis"></div>
+      <div class="fila-botones">
+        <button type="button" class="peligro" id="btn-reiniciar">Reiniciar: borrar eventos y volver al stock inicial</button>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="ultimos">
+      <h2 id="ultimos">Últimos 10 eventos</h2>
+      <div class="fila-botones">
+        <label class="opcion" for="auto"><input id="auto" type="checkbox" checked> Actualizar cada 2 segundos</label>
+        <button type="button" class="secundario" id="btn-refrescar">Actualizar ahora</button>
+      </div>
+      <div class="tabla-wrap ancha"><table>
+        <thead><tr>
+          <th class="num">ID</th><th>Evento</th><th>Tienda</th><th>Producto</th><th class="num">Cant.</th><th class="num">Precio</th><th>Movimiento</th><th class="num">Stock</th><th>Hora (UTC)</th><th>Origen</th><th>Kinesis</th><th>Acciones</th>
+        </tr></thead>
+        <tbody id="tb-eventos"></tbody>
+      </table></div>
+
+      <h3>Crear un evento</h3>
+      <form class="formulario" id="frm-evento" autocomplete="off">
+        <div><label for="e-tipo">Tipo de evento</label>
+          <select id="e-tipo"><option value="venta_pos">Venta (venta_pos)</option><option value="movimiento_inventario">Movimiento de inventario</option></select></div>
+        <div><label for="e-tienda">Tienda</label><input id="e-tienda" value="T01" required maxlength="20"></div>
+        <div class="ancho"><label for="e-producto">Producto</label><input id="e-producto" list="lista-productos" value="SKU-00001" required maxlength="20"><datalist id="lista-productos"></datalist></div>
+        <div><label for="e-cantidad">Cantidad</label><input id="e-cantidad" type="number" value="1" required></div>
+        <div data-solo="venta_pos"><label for="e-precio">Precio unitario</label><input id="e-precio" type="number" value="1990"></div>
+        <div data-solo="venta_pos"><label for="e-cliente">Cliente (opcional)</label><input id="e-cliente" placeholder="C000001" maxlength="20"></div>
+        <div data-solo="movimiento_inventario" hidden><label for="e-mov">Movimiento</label>
+          <select id="e-mov"><option>venta</option><option>reposicion</option><option>merma</option><option>quiebre</option><option>ajuste</option></select></div>
+        <div data-solo="movimiento_inventario" hidden><label for="e-stock">Stock resultante</label><input id="e-stock" type="number" value="5"></div>
+        <div><label for="e-hora">Hora UTC (vacío = ahora)</label><input id="e-hora" type="datetime-local" step="1"></div>
+        <div class="todo"><label class="opcion" for="e-publicar"><input id="e-publicar" type="checkbox"> Publicar este evento en Kinesis aunque la publicación automática esté desactivada</label></div>
+        <div class="todo fila-botones"><button type="submit" class="amarillo">Crear evento</button>
+          <span class="pequeno">Prueba un precio negativo, una cantidad en cero o un stock negativo: tu Lambda debe rechazarlos. Un movimiento con stock bajo el punto de reorden aparece en el panel de Superset.</span></div>
+      </form>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="critico">
+      <h2 id="critico">Stock crítico ahora</h2>
+      <p>Productos cuyo último stock informado llegó al punto de reorden o a cero. Es la misma regla que construirás en Athena con los parámetros del batch.</p>
+      <div class="tabla-wrap"><table>
+        <thead><tr><th>Tienda</th><th>Producto</th><th>Nombre</th><th class="num">Stock</th><th class="num">Punto de reorden</th><th>Estado</th></tr></thead>
+        <tbody id="tb-critico"></tbody>
+      </table></div>
+    </section>
+
+    <section class="tarjeta verde" aria-labelledby="archivos">
+      <h2 id="archivos">Archivos de la actividad</h2>
+      <p>Descarga lo que usarás en las guías. Para ejecutar el productor, reemplaza <code>&lt;IP&gt;</code> por la dirección de este centro de datos.</p>
+      <div id="descargas"></div>
+      <h3>Ejecutar el productor en CloudShell</h3>
+      <div id="bloque-productor"></div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="exportar">
+      <h2 id="exportar">Extraer datos streaming</h2>
+      <p>Deja los eventos como archivos en el bucket de S3 de tu plataforma semanal (<code id="info-bucket">...</code>), dentro de <code>export_streaming/</code>. Sirven, por ejemplo, de respaldo si el laboratorio bloquea la entrega de Firehose.</p>
+      <div class="fila-botones">
+        <button type="button" class="amarillo" id="btn-exp-proc">Exportar eventos procesados (JSONL)</button>
+        <button type="button" class="amarillo" id="btn-exp-raw">Exportar eventos originales (JSONL)</button>
+      </div>
+      <div id="resultado-export"></div>
+      <div class="tabla-wrap libre"><table>
+        <thead><tr><th>Ruta</th><th>Contenido</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">export_streaming/procesado/procesados.jsonl</td><td>Con la forma de la salida de la función Lambda (<code>minuto_utc</code>, <code>monto</code>...). Solo los eventos que la Lambda acepta.</td></tr>
+          <tr><td class="mono">export_streaming/raw/eventos_retail.jsonl</td><td>Con la forma de lo que recibe Kinesis. Incluye los eventos inválidos.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Historial de exportaciones</h3>
+      <div class="tabla-wrap"><table>
+        <thead><tr><th>Fecha (UTC)</th><th>Formato</th><th class="num">Filas</th><th>Archivo</th></tr></thead>
+        <tbody id="tb-historial"></tbody>
+      </table></div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="integracion">
+      <h2 id="integracion">Conecta otros servicios con esta aplicación</h2>
+      <p>Cualquier servicio puede enviar eventos a este endpoint y aparecerán en la tabla y en tu panel. Las operaciones que escriben exigen la clave en la cabecera <code>x-api-key</code>.</p>
+      <div id="bloque-integracion"></div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="superset">
+      <h2 id="superset">Conexión para la visualización con Superset</h2>
+      <div id="bloque-superset"></div>
+    </section>
+  </main>
+
+  <dialog id="dlg-editar" aria-labelledby="dlg-editar-t">
+    <div class="titulo" id="dlg-editar-t">Editar evento</div>
+    <form method="dialog" class="cuerpo" id="frm-editar">
+      <input type="hidden" id="ed-id"><input type="hidden" id="ed-tipo">
+      <label for="ed-tienda">Tienda</label><input id="ed-tienda" required maxlength="20">
+      <label for="ed-producto" style="margin-top:8px">Producto</label><input id="ed-producto" required maxlength="20">
+      <label for="ed-cantidad" style="margin-top:8px">Cantidad</label><input id="ed-cantidad" type="number">
+      <div id="ed-venta">
+        <label for="ed-precio" style="margin-top:8px">Precio unitario</label><input id="ed-precio" type="number">
+      </div>
+      <div id="ed-mov" hidden>
+        <label for="ed-movimiento" style="margin-top:8px">Movimiento</label>
+        <select id="ed-movimiento"><option>venta</option><option>reposicion</option><option>merma</option><option>quiebre</option><option>ajuste</option></select>
+        <label for="ed-stock" style="margin-top:8px">Stock resultante</label><input id="ed-stock" type="number">
+      </div>
+      <label for="ed-hora" style="margin-top:8px">Hora UTC</label><input id="ed-hora" type="datetime-local" step="1">
+      <label class="opcion" for="ed-publicar" style="margin-top:10px"><input id="ed-publicar" type="checkbox"> Publicar el evento corregido en Kinesis</label>
+      <div class="fila-botones"><button type="submit" class="amarillo">Guardar</button><button type="button" class="secundario" id="ed-cancelar">Cancelar</button></div>
+    </form>
+  </dialog>
+
+  <footer class="pie"><span class="firma"><strong>Desarrollado por Ignacio Pastenet</strong><br>Docente y Coordinador de Línea Cloud<br>Duoc UC · BIY7131 Big Data</span><a href="index.html">Volver al Centro de datos</a></footer>
+  <script src="js/common.js"></script>
+  <script src="js/bloqueo.js"></script>
+</body>
+</html>

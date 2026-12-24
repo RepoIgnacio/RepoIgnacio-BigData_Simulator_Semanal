@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro de datos Asignatura Big Data</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="interior">
+      <div class="marca">
+        <p class="sobretitulo">Escuela de Informática y Telecomunicaciones · BIY7131</p>
+        <h1>Centro de datos Asignatura Big Data</h1>
+      </div>
+      <img class="logo" src="img/logo-duoc.png" alt="Duoc UC">
+    </div>
+  </header>
+  <div class="barra-sitio">
+    <div class="interior">
+      <nav class="migas" aria-label="Ubicación"><strong>Inicio</strong></nav>
+      <div class="estado-clave" id="estado-clave"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="portada" aria-labelledby="bienvenida">
+      <p class="sobretitulo">Bienvenida · Actividades semanales</p>
+      <h2 id="bienvenida">Bienvenidos y bienvenidas a la asignatura Big Data</h2>
+      <p>En las actividades semanales de la asignatura trabajarás con un único caso: <strong>Cordillera Retail</strong>, una cadena de supermercados que necesita decidir mejor qué productos reponer y cuáles dejar de comprar.</p>
+      <p>Primero construirás su plataforma de datos con la información histórica (procesamiento batch). Después seguirás las ventas y el stock mientras ocurren (procesamiento streaming). Este centro de datos es el origen de todos los datos: desde aquí los llevas a tu bucket de Amazon S3 y continúas con los servicios de AWS que indica cada guía.</p>
+      <p class="nota-caso"><strong>Nota:</strong> este centro de datos corresponde a las <strong>actividades semanales</strong>. Las <strong>evaluaciones parciales</strong> se trabajan con <strong>otro caso</strong>, en <strong>otra instancia distinta</strong> de esta, que levantarás cuando tu docente lo indique. Los datos de una y otra no se mezclan.</p>
+    </section>
+
+    <div class="accesos">
+      <a class="acceso" href="batch.html">
+        <div class="icono" aria-hidden="true">1</div>
+        <h3>Actividad procesamiento batch</h3>
+        <p>El histórico de Cordillera Retail: ventas, inventario, productos y opiniones de clientes. Extrae el lote a <code>export_batch/</code>, agrega tus propios registros y construye la plataforma de datos.</p>
+        <span class="ir">Ir a procesamiento batch</span>
+      </a>
+      <a class="acceso stream" href="streaming.html">
+        <div class="icono" aria-hidden="true">2</div>
+        <h3>Actividad procesamiento streaming</h3>
+        <p>La operación de hoy: ventas del punto de venta y movimientos de inventario en tiempo real. Genera, crea y edita eventos, conéctalos con Kinesis y detecta productos en riesgo de quiebre.</p>
+        <span class="ir">Ir a procesamiento streaming</span>
+      </a>
+    </div>
+
+    <section class="tarjeta amarilla" aria-labelledby="estado-sistema">
+      <h2 id="estado-sistema">Estado de tu entorno</h2>
+      <div class="cuadricula c3">
+        <div class="indicador"><div class="valor chico" id="est-api">Comprobando...</div><div class="nombre">Aplicación y base de datos</div></div>
+        <div class="indicador verde"><div class="valor chico mono" id="info-bucket">...</div><div class="nombre">Tu bucket de S3</div></div>
+        <div class="indicador amarillo"><div class="valor chico" id="est-s3">Sin comprobar</div><div class="nombre">Acceso a S3 desde la instancia</div></div>
+      </div>
+      <div class="fila-botones">
+        <button type="button" class="secundario" id="btn-s3">Comprobar acceso a S3</button>
+        <span class="pequeno">La comprobación requiere la clave de acceso.</span>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="como-trabajar">
+      <h2 id="como-trabajar">Cómo trabajar con este centro de datos</h2>
+      <ol class="pasos">
+        <li>Lee el caso de la actividad y qué se espera que entregues.</li>
+        <li>Ingresa la clave de acceso que definiste al crear la pila de CloudFormation. Sin ella solo puedes consultar.</li>
+        <li>Extrae los datos. Quedan en el bucket de S3 de tu plataforma semanal, en <code>export_batch/</code> (batch) o <code>export_streaming/</code> (streaming).</li>
+        <li>Continúa en la consola de AWS con los servicios de la guía. Estos datos son tu fuente: no necesitas otras.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="pie"><span class="firma"><strong>Desarrollado por Ignacio Pastenet</strong><br>Docente y Coordinador de Línea Cloud<br>Duoc UC · BIY7131 Big Data</span><span id="version"></span></footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    (function () {
+      const { api, accion, $, aviso } = window.Centro;
+      api('/sistema/fases').then((f) => {
+        if (f.streaming && f.streaming.habilitado) return;
+        const tarjeta = document.querySelector('a.acceso.stream');
+        tarjeta.classList.add('bloqueada');
+        tarjeta.querySelector('.ir').textContent = 'Bloqueada: se habilita con el código de tu docente';
+        tarjeta.querySelector('.icono').textContent = '\uD83D\uDD12';
+      }).catch(() => {});
+      api('/health').then((h) => {
+        $('#est-api').textContent = 'Operativa';
+        $('#version').textContent = 'v' + h.version;
+      }).catch(() => { $('#est-api').textContent = 'Sin respuesta'; });
+      $('#btn-s3').addEventListener('click', (ev) => accion(ev.currentTarget, async () => {
+        const r = await api('/sistema/s3', { auth: true });
+        $('#est-s3').textContent = r.ok ? 'Accesible' : 'Sin acceso';
+        aviso(r.ok ? 'La instancia puede acceder a tu bucket de S3.' : 'Sin acceso a S3: ' + r.mensaje, r.ok ? 'ok' : 'error');
+      }));
+    })();
+  </script>
+</body>
+</html>

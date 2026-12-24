@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+~$*
+presentacion/render/
+*.pdf
+.env
+*_privada.pem
+*.key
+# Material que se entrega por el AVA: se queda en el equipo, no se publica
+experiencia2_batch/
+experiencia3_streaming/
+presentacion/
+herramientas/

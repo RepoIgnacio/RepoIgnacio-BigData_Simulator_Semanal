@@ -1,0 +1,60 @@
+id_producto,nombre_producto,categoria,marca,presentacion,perecible,precio_lista,costo_unitario,id_proveedor
+SKU-00001,Shampoo Nativa 150 ml,Cuidado personal,Nativa,150 ml,N,1690,1146,PRV-013
+SKU-00002,Pan hallulla Maitén 900 g,Panadería,Maitén,900 g,S,2990,2252,PRV-002
+SKU-00003,Espumante Alerce 750 ml,Cervezas y vinos,Alerce,750 ml,N,8190,5665,PRV-008
+SKU-00004,Hervidor eléctrico Los Aromos unidad,Hogar y electro menor,Los Aromos,unidad,N,24890,17577,PRV-016
+SKU-00005,Sal de mesa Pehuén 900 g,Abarrotes,Pehuén,900 g,N,690,451,PRV-005
+SKU-00006,Leche en polvo Andina 400 g,Desayuno,Andina,400 g,N,4390,2913,PRV-010
+SKU-00007,Tetera Quillay unidad,Hogar y electro menor,Quillay,unidad,N,13390,8465,PRV-016
+SKU-00008,Pañales etapa 4 Pucará pack 80,Bebé,Pucará,pack 80,N,15390,8914,PRV-014
+SKU-00009,Helado de vainilla Rapel 2 L,Congelados,Rapel,2 L,S,6590,3655,PRV-011
+SKU-00010,Agua mineral Tierra Austral 350 ml,Bebidas,Tierra Austral,350 ml,N,590,381,PRV-007
+SKU-00011,Ketchup Nativa 500 g,Aceites y condimentos,Nativa,500 g,N,2090,1603,PRV-006
+SKU-00012,Pan integral Alerce 200 g,Panadería,Alerce,200 g,S,1390,1002,PRV-002
+SKU-00013,Aceite de maravilla Nativa 1 L,Aceites y condimentos,Nativa,1 L,N,3190,1762,PRV-006
+SKU-00014,Mayonesa Valle Verde 200 g,Aceites y condimentos,Valle Verde,200 g,N,1090,607,PRV-006
+SKU-00015,Alfajor Andina unidad,Snacks y dulces,Andina,unidad,N,1190,800,PRV-009
+SKU-00016,Queso fresco Quillay 500 g,Lácteos,Quillay,500 g,S,3990,2553,PRV-001
+SKU-00017,Papel higiénico Valle Verde pack 12,Aseo del hogar,Valle Verde,pack 12,N,4290,3389,PRV-012
+SKU-00018,Galletas de agua Ñire 150 g,Panadería,Ñire,150 g,S,790,498,PRV-002
+SKU-00019,Pan integral Huilmo 900 g,Panadería,Huilmo,900 g,S,4390,3470,PRV-002
+SKU-00020,Fideos spaghetti Radal 1 kg,Abarrotes,Radal,1 kg,N,1490,865,PRV-005
+SKU-00021,Carne molida Boldo bandeja 500 g,Carnes y aves,Boldo,bandeja 500 g,S,5490,4205,PRV-003
+SKU-00022,Helado de vainilla Coirón 500 ml,Congelados,Coirón,500 ml,S,2290,1748,PRV-011
+SKU-00023,Queso fresco Valle Verde 200 g,Lácteos,Valle Verde,200 g,S,1490,1006,PRV-001
+SKU-00024,Ketchup Araucaria 900 g,Aceites y condimentos,Araucaria,900 g,N,3690,2477,PRV-006
+SKU-00025,Detergente en polvo Llanquihue 1 kg,Aseo del hogar,Llanquihue,1 kg,N,4790,2897,PRV-012
+SKU-00026,Pechuga de pollo Chacay bandeja 1 kg,Carnes y aves,Chacay,bandeja 1 kg,S,6290,4995,PRV-003
+SKU-00027,Tomate Pehuén bandeja 500 g,Frutas y verduras,Pehuén,bandeja 500 g,S,890,644,PRV-004
+SKU-00028,"Jugo de naranja Canelo 1,5 L",Bebidas,Canelo,"1,5 L",N,1990,1462,PRV-007
+SKU-00029,Tomate Peumo bandeja 500 g,Frutas y verduras,Peumo,bandeja 500 g,S,1290,759,PRV-004
+SKU-00030,Porotos Chacay 500 g,Abarrotes,Chacay,500 g,N,1790,1157,PRV-005
+SKU-00031,Toallitas húmedas Chacay pack 50,Bebé,Chacay,pack 50,N,1990,1131,PRV-014
+SKU-00032,Enjuague bucal Radal 750 ml,Cuidado personal,Radal,750 ml,N,5390,3668,PRV-013
+SKU-00033,Mermelada de frutilla Rapel 1 kg,Desayuno,Rapel,1 kg,N,3890,2436,PRV-010
+SKU-00034,Papilla de frutas Don Aurelio pack 4,Bebé,Don Aurelio,pack 4,N,2690,1876,PRV-014
+SKU-00035,Alimento gato adulto Llanquihue 3 kg,Mascotas,Llanquihue,3 kg,N,10490,7109,PRV-015
+SKU-00036,Manzana Quillay bandeja 1 kg,Frutas y verduras,Quillay,bandeja 1 kg,S,2490,1580,PRV-004
+SKU-00037,Mantequilla Bío Fresh 500 g,Lácteos,Bío Fresh,500 g,S,6290,4098,PRV-001
+SKU-00038,Alfajor Pucará pack 6,Snacks y dulces,Pucará,pack 6,N,4290,2986,PRV-009
+SKU-00039,Crema corporal Andina 750 ml,Cuidado personal,Andina,750 ml,N,7290,5296,PRV-013
+SKU-00040,"Limpiapisos Pehuén 1,5 L",Aseo del hogar,Pehuén,"1,5 L",N,1790,1236,PRV-012
+SKU-00041,Harina Don Aurelio 500 g,Abarrotes,Don Aurelio,500 g,N,1090,725,PRV-005
+SKU-00042,Alimento gato adulto Araucaria 3 kg,Mascotas,Araucaria,3 kg,N,9890,7543,PRV-015
+SKU-00043,Detergente líquido Bío Fresh 3 L,Aseo del hogar,Bío Fresh,3 L,N,18790,14168,PRV-012
+SKU-00044,Fideos spaghetti Canelo 400 g,Abarrotes,Canelo,400 g,N,790,491,PRV-005
+SKU-00045,Shampoo Coirón 150 ml,Cuidado personal,Coirón,150 ml,N,1590,1074,PRV-013
+SKU-00046,Pisco 35° Pehuén 1 L,Cervezas y vinos,Pehuén,1 L,N,8790,6979,PRV-008
+SKU-00047,Mantequilla Sol del Maule 125 g,Lácteos,Sol del Maule,125 g,S,1290,715,PRV-001
+SKU-00048,Nuggets de pollo Tierra Austral 900 g,Congelados,Tierra Austral,900 g,S,7590,4228,PRV-011
+SKU-00049,Costillar Boldo bandeja 1 kg,Carnes y aves,Boldo,bandeja 1 kg,S,9890,6308,PRV-003
+SKU-00050,Limón Radal bandeja 500 g,Frutas y verduras,Radal,bandeja 500 g,S,1190,839,PRV-004
+SKU-00051,Cerveza ale Llanquihue 330 ml,Cervezas y vinos,Llanquihue,330 ml,N,1490,887,PRV-008
+SKU-00052,Ampolleta LED Araucaria unidad,Hogar y electro menor,Araucaria,unidad,N,2190,1532,PRV-016
+SKU-00053,Chuleta de cerdo Alerce kg,Carnes y aves,Alerce,kg,S,7890,4526,PRV-003
+SKU-00054,Agua con gas Canelo 350 ml,Bebidas,Canelo,350 ml,N,590,428,PRV-007
+SKU-00055,Mermelada de frutilla Coirón 200 g,Desayuno,Coirón,200 g,N,990,776,PRV-010
+SKU-00056,Tomate Sol del Maule kg,Frutas y verduras,Sol del Maule,kg,S,1790,1178,PRV-004
+SKU-00057,Gomitas Sol del Maule 40 g,Snacks y dulces,Sol del Maule,40 g,N,490,340,PRV-009
+SKU-00058,Leche entera Valle Verde 900 ml,Lácteos,Valle Verde,900 ml,S,890,539,PRV-001
+SKU-00059,Alimento gato adulto Peumo 10 kg,Mascotas,Peumo,10 kg,N,26390,18446,PRV-015

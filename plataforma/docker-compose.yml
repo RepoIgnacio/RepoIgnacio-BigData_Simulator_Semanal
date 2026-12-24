@@ -1,0 +1,85 @@
+# Centro de datos Asignatura Big Data (BIY7131): caso Cordillera Retail.
+# Cuatro contenedores: generador (se ejecuta una vez), db (PostgreSQL), backend (Node.js) y frontend (nginx).
+# Las variables salen del archivo .env que crea CloudFormation (o copia .env.example para probar en tu equipo).
+name: centro-datos
+
+services:
+  # Genera los datos del caso con versiones fijas de las librerías: todas las instancias obtienen exactamente los mismos datos.
+  # Solo trabaja la primera vez; después encuentra el archivo .listo y termina de inmediato.
+  generador:
+    build: ./generador
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        if [ -f /datos/.listo ]; then echo "Datos ya generados";
+        else python generar_datos_retail.py --preset ${PRESET_DATOS:-curso} --salida /datos && touch /datos/.listo; fi
+    volumes:
+      - datos:/datos
+    restart: "no"
+    networks: [centro-datos_net]
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: centro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: centro_datos
+      SUPERSET_RO_PASSWORD: ${SUPERSET_RO_PASSWORD:?define SUPERSET_RO_PASSWORD en .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U centro -d centro_datos"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [centro-datos_net]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      generador:
+        condition: service_completed_successfully
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_USER: centro
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: centro_datos
+      API_KEY: ${API_KEY:?define API_KEY en .env}
+      SUPERSET_RO_PASSWORD: ${SUPERSET_RO_PASSWORD}
+      BUCKET_NAME: ${BUCKET_NAME:-}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      KINESIS_STREAM: ${KINESIS_STREAM:-retail-stream}
+      DOCKER_NETWORK: centro-datos_net
+      DATOS_DIR: /datos
+      # Solo para pruebas locales con un S3 compatible
+      AWS_ENDPOINT_URL_S3: ${AWS_ENDPOINT_URL_S3:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    volumes:
+      - datos:/datos:ro
+      # Claves públicas de los docentes que pueden firmar los códigos de desbloqueo de streaming
+      - ./unlockingStreaming/claves_publicas:/app/claves_publicas:ro
+    networks: [centro-datos_net]
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [backend]
+    ports:
+      - "80:80"
+    networks: [centro-datos_net]
+
+volumes:
+  pgdata:
+  datos:
+
+networks:
+  centro-datos_net:
+    name: centro-datos_net

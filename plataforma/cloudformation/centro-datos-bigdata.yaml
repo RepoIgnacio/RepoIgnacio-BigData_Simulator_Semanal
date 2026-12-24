@@ -1,0 +1,238 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Centro de datos Asignatura Big Data (BIY7131, Duoc UC), caso Cordillera Retail. Crea una instancia EC2 con Docker Compose
+  (frontend, backend y PostgreSQL) y un bucket S3 con las carpetas export_batch/ y export_streaming/.
+  Diseñada para AWS Academy Learner Lab: usa la VPC por defecto, el perfil LabInstanceProfile y no crea roles IAM.
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label: { default: Acceso }
+        Parameters: [ClaveAcceso, RangoIPPermitido]
+      - Label: { default: Instancia }
+        Parameters: [TipoInstancia, UsarIPElastica, NombreParDeClaves, AbrirSSH]
+      - Label: { default: Aplicación }
+        Parameters: [FlujoKinesis, RepositorioGit, RamaGit, CarpetaApp]
+      - Label: { default: Avanzado }
+        Parameters: [ImagenAmi]
+
+Parameters:
+  ClaveAcceso:
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    MaxLength: 40
+    AllowedPattern: '[A-Za-z0-9_.-]+'
+    ConstraintDescription: De 8 a 40 caracteres. Solo letras, números, punto, guion y guion bajo.
+    Description: Clave que pedirá el dashboard para crear, editar, eliminar o exportar datos. Anótala, no se puede recuperar desde la consola.
+  RangoIPPermitido:
+    Type: String
+    Default: 0.0.0.0/0
+    AllowedPattern: '(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})/(\d{1,2})'
+    ConstraintDescription: Debe ser un rango CIDR, por ejemplo 0.0.0.0/0 o 200.1.2.3/32.
+    Description: Quién puede abrir el dashboard (puerto 80) y Superset (puerto 8088). 0.0.0.0/0 permite cualquier IP.
+  TipoInstancia:
+    Type: String
+    Default: t3.large
+    AllowedValues: [t3.medium, t3.large]
+    Description: t3.large (8 GB) se recomienda porque después desplegarás Superset en la misma instancia. El Learner Lab permite hasta tamaño large.
+  UsarIPElastica:
+    Type: String
+    Default: 'si'
+    AllowedValues: ['si', 'no']
+    Description: Con IP elástica la dirección del dashboard no cambia cuando el laboratorio detiene y reinicia la instancia.
+  NombreParDeClaves:
+    Type: String
+    Default: ''
+    Description: Opcional. Nombre del par de claves para conectarte por SSH (en el Learner Lab, vockey). Déjalo vacío si no lo necesitas.
+  AbrirSSH:
+    Type: String
+    Default: 'no'
+    AllowedValues: ['no', 'si']
+    Description: Abre el puerto 22 al rango de IP indicado. Solo si necesitas conectarte para diagnosticar.
+  FlujoKinesis:
+    Type: String
+    Default: retail-stream
+    AllowedPattern: '[A-Za-z0-9_.-]{1,128}'
+    Description: Nombre del flujo de Kinesis Data Streams que crearás en la actividad de ingesta (streaming).
+  RepositorioGit:
+    Type: String
+    Default: https://github.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal.git
+    AllowedPattern: 'https://[A-Za-z0-9._/-]+\.git'
+    Description: Repositorio público con el código de la aplicación.
+  CarpetaApp:
+    Type: String
+    Default: plataforma
+    AllowedPattern: '[A-Za-z0-9_.-]+'
+    Description: Carpeta del repositorio donde está la aplicación (docker-compose.yml).
+  RamaGit:
+    Type: String
+    Default: main
+    AllowedPattern: '[A-Za-z0-9._/-]+'
+    Description: Rama del repositorio.
+  ImagenAmi:
+    Type: 'AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>'
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: Amazon Linux 2023 más reciente (se resuelve solo).
+
+Conditions:
+  ConIPElastica: !Equals [!Ref UsarIPElastica, 'si']
+  ConParDeClaves: !Not [!Equals [!Ref NombreParDeClaves, '']]
+  ConSSH: !Equals [!Ref AbrirSSH, 'si']
+
+Resources:
+  # Se conserva al eliminar la pila: guarda las exportaciones de los estudiantes.
+  # Para borrarlo después, vacíalo y elimínalo desde S3.
+  Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Tags:
+        - { Key: Plataforma, Value: semanal }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  # Sin VpcId: se crea en la VPC por defecto del laboratorio (subredes públicas).
+  GrupoSeguridad:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Centro de datos BIY7131 (dashboard en 80, Superset en 8088)
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: !Ref RangoIPPermitido, Description: Dashboard }
+        - { IpProtocol: tcp, FromPort: 8088, ToPort: 8088, CidrIp: !Ref RangoIPPermitido, Description: Superset }
+
+  ReglaSSH:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: ConSSH
+    Properties:
+      GroupId: !GetAtt GrupoSeguridad.GroupId
+      IpProtocol: tcp
+      FromPort: 22
+      ToPort: 22
+      CidrIp: !Ref RangoIPPermitido
+      Description: SSH
+
+  # El límite de saltos de metadatos en 2 permite que los contenedores obtengan las credenciales del rol.
+  PlantillaLanzamiento:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId: !Ref ImagenAmi
+        InstanceType: !Ref TipoInstancia
+        IamInstanceProfile:
+          Name: LabInstanceProfile
+        KeyName: !If [ConParDeClaves, !Ref NombreParDeClaves, !Ref 'AWS::NoValue']
+        SecurityGroupIds:
+          - !GetAtt GrupoSeguridad.GroupId
+        MetadataOptions:
+          HttpEndpoint: enabled
+          HttpTokens: required
+          HttpPutResponseHopLimit: 2
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              VolumeSize: 30
+              VolumeType: gp3
+              DeleteOnTermination: true
+
+  Instancia:
+    Type: AWS::EC2::Instance
+    CreationPolicy:
+      ResourceSignal:
+        Count: 1
+        Timeout: PT30M
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref PlantillaLanzamiento
+        Version: !GetAtt PlantillaLanzamiento.LatestVersionNumber
+      Tags:
+        - { Key: Name, Value: centro-datos-semanal }
+        - { Key: Plataforma, Value: semanal }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          exec > >(tee -a /var/log/centro-datos-init.log) 2>&1
+          set -x
+          fallo() { /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource Instancia --region ${AWS::Region}; exit 1; }
+
+          dnf install -y docker git aws-cfn-bootstrap || fallo
+          systemctl enable --now docker || fallo
+          mkdir -p /usr/local/lib/docker/cli-plugins
+          curl -fsSL https://github.com/docker/compose/releases/download/v2.29.7/docker-compose-linux-x86_64 \
+            -o /usr/local/lib/docker/cli-plugins/docker-compose || fallo
+          chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
+          git clone --depth 1 --branch ${RamaGit} ${RepositorioGit} /opt/centro-datos || fallo
+          cd /opt/centro-datos/${CarpetaApp}
+
+          cat > .env <<EOF
+          POSTGRES_PASSWORD=$(openssl rand -hex 16)
+          SUPERSET_RO_PASSWORD=$(openssl rand -hex 12)
+          API_KEY=${ClaveAcceso}
+          BUCKET_NAME=${Bucket}
+          AWS_REGION=${AWS::Region}
+          KINESIS_STREAM=${FlujoKinesis}
+          EOF
+          chmod 600 .env
+
+          docker compose up -d --build || fallo
+
+          listo=0
+          for i in $(seq 1 90); do
+            if curl -fs http://localhost/api/health > /dev/null; then listo=1; break; fi
+            sleep 5
+          done
+          if [ "$listo" = "1" ]; then
+            /opt/aws/bin/cfn-signal -e 0 --stack ${AWS::StackName} --resource Instancia --region ${AWS::Region}
+          else
+            docker compose logs --tail 80
+            fallo
+          fi
+
+  IPElastica:
+    Type: AWS::EC2::EIP
+    Condition: ConIPElastica
+    Properties:
+      Domain: vpc
+
+  AsociacionIP:
+    Type: AWS::EC2::EIPAssociation
+    Condition: ConIPElastica
+    Properties:
+      InstanceId: !Ref Instancia
+      AllocationId: !GetAtt IPElastica.AllocationId
+
+Outputs:
+  UrlDashboard:
+    Description: Abre esta dirección en el navegador. Es el Centro de datos Asignatura Big Data.
+    Value: !Sub
+      - 'http://${Ip}'
+      - Ip: !If [ConIPElastica, !Ref IPElastica, !GetAtt Instancia.PublicIp]
+  UrlSuperset:
+    Description: Dirección que tendrá Superset cuando lo despliegues en la actividad de visualización.
+    Value: !Sub
+      - 'http://${Ip}:8088'
+      - Ip: !If [ConIPElastica, !Ref IPElastica, !GetAtt Instancia.PublicIp]
+  NombreBucket:
+    Description: Tu bucket de S3. Aquí quedan las exportaciones.
+    Value: !Ref Bucket
+  CarpetaExportBatch:
+    Description: Destino de la actividad batch.
+    Value: !Sub 's3://${Bucket}/export_batch/'
+  CarpetaExportStreaming:
+    Description: Destino de la actividad streaming.
+    Value: !Sub 's3://${Bucket}/export_streaming/'
+  IdInstancia:
+    Description: Instancia EC2 que ejecuta el centro de datos.
+    Value: !Ref Instancia
+  Region:
+    Description: Región en la que se creó todo.
+    Value: !Ref 'AWS::Region'

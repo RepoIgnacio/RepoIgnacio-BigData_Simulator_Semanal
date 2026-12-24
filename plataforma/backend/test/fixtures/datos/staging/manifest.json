@@ -1,0 +1,26 @@
+[
+  {
+    "archivo": "ventas_2025-01.csv",
+    "dataset": "ventas",
+    "formato": "estandar",
+    "filas": 2874
+  },
+  {
+    "archivo": "inventario_2025-01.csv",
+    "dataset": "inventario",
+    "formato": "estandar",
+    "filas": 4195
+  },
+  {
+    "archivo": "ventas_2025-02.csv",
+    "dataset": "ventas",
+    "formato": "truncado",
+    "filas": 1229
+  },
+  {
+    "archivo": "inventario_2025-02.csv",
+    "dataset": "inventario",
+    "formato": "estandar",
+    "filas": 1895
+  }
+]

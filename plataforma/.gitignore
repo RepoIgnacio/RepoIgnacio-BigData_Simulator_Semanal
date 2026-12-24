@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+.DS_Store
+backend/coverage/
+# Claves privadas del docente: nunca al repositorio
+*_privada.pem
+*.key
+.biy7131/

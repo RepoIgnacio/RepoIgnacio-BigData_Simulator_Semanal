@@ -1,0 +1,5 @@
+﻿# Finales de línea LF: los scripts .sh y los CSV se ejecutan o comparan dentro de contenedores Linux
+* text=auto eol=lf
+*.png binary
+*.parquet binary
+

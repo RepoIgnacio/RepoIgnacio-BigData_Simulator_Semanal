@@ -1,0 +1,4 @@
+id_tienda,nombre_tienda,formato,comuna,region,fecha_apertura,metros_cuadrados,canal
+T01,Cordillera Santiago Centro,Hipermercado,Santiago Centro,Región Metropolitana,2005-11-22,7394,TIENDA
+T02,Cordillera Providencia,Supermercado,Providencia,Región Metropolitana,2014-05-10,1593,TIENDA
+T03,Cordillera Online (CD Quilicura),Online,Quilicura,Región Metropolitana,2018-06-01,9000,WEB
