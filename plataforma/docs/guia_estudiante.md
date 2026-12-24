@@ -12,8 +12,8 @@ Una sola EC2 **t3.large** (2 vCPU, 8 GB, disco de 30 GB, Amazon Linux 2023). Ah�
 ## Paso a paso
 1. En AWS Academy abre **Learner Lab** → **Start Lab** y entra a la consola con la región **N. Virginia (us-east-1)**.
 2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → `centro-datos-bigdata-semanal.yaml`.
-3. Nombre de la pila `centro-datos-semanal`. En **ClaveAcceso** escribe tu clave. **AbrirSSH** ya viene en **si**: déjalo así (lo necesitas para instalar Superset con EC2 Instance Connect). Deja lo demás igual.
-4. En *Stack failure options* elige **Preserve successfully provisioned resources**. No agregues roles. **Submit**.
+3. Nombre de la pila `centro-datos-big-data-semanal`. En **ClaveAcceso** escribe tu clave. **AbrirSSH** ya viene en **si**: déjalo así (lo necesitas para instalar Superset con EC2 Instance Connect). **NombreParDeClaves** ya viene en `vockey` (par de claves del Learner Lab, se descarga en **AWS Details**). Deja **PeriodoDatos** en `auto` y lo demás igual.
+4. En *Stack failure options* elige **Preserve successfully provisioned resources**. En **Permisos** → **Rol de IAM** selecciona **LabRole**. **Next** → **Submit**.
 5. Espera **CREATE_COMPLETE** (8 a 15 minutos). En **Outputs** abre **UrlDashboard** (con `http://`).
 6. Pulsa **Ingresar clave**, escribe tu clave y **Comprobar acceso a S3**. Debe decir *Accesible*.
 7. Anota **NombreBucket**: lo usarás en todas las actividades.
@@ -22,7 +22,7 @@ Al crear la pila, deja **PeriodoDatos** en `auto`: el entorno carga los datos (e
 ## Qué se creó
 | Recurso | Para qué sirve |
 |---|---|
-| Instancia EC2 `centro-datos-semanal` | Ejecuta con Docker el generador de datos, la base y la aplicación |
+| Instancia EC2 `centro-datos-big-data-semanal` | Ejecuta con Docker el generador de datos, la base y la aplicación |
 | Bucket de S3 (`centro-datos-bigdata-semanal-bucket-…`) | Tus exportaciones (`export_batch/`, `export_streaming/`) y tu data lake |
 | Grupo de seguridad | Puertos 80 (Centro de datos), 8088 (Superset) y 22 (SSH) |
 | IP elástica | Mantiene la dirección aunque se reinicie la instancia |

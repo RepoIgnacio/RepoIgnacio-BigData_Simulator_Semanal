@@ -166,7 +166,7 @@ Resources:
         LaunchTemplateId: !Ref PlantillaLanzamiento
         Version: !GetAtt PlantillaLanzamiento.LatestVersionNumber
       Tags:
-        - { Key: Name, Value: centro-datos-semanal }
+        - { Key: Name, Value: centro-datos-big-data-semanal }
         - { Key: Plataforma, Value: semanal }
       UserData:
         Fn::Base64: !Sub |
