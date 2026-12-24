@@ -21,9 +21,10 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 1. En AWS Academy abre el **Learner Lab**, pulsa **Start Lab** y entra a la consola de AWS.
 2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → elige `centro-datos-bigdata-semanal.yaml`.
 3. Nombre de la pila: `centro-datos-semanal`. Escribe tu **ClaveAcceso**. Deja **PeriodoDatos** en `auto`: carga los datos del año anterior al que cursas la asignatura. **NombreParDeClaves** ya viene en `vockey`, el par de claves del Learner Lab: déjalo así (puedes descargarlo en **AWS Details** de AWS Academy). **AbrirSSH** ya viene en `si` (lo necesitas para instalar Superset): déjalo así. Deja lo demás igual.
-4. Espera **CREATE_COMPLETE** (8 a 15 minutos).
-5. En la pestaña **Outputs** abre **UrlDashboard** (con `http://`) y anota **NombreBucket**.
-6. En la página de inicio pulsa **Ingresar clave**, escribe tu clave y comprueba el acceso a S3. Debe decir *Accesible*.
+4. En **Configurar opciones de pila** → **Permisos** → **Rol de IAM**, selecciona **LabRole**. Luego **Next** → **Submit**.
+5. Espera **CREATE_COMPLETE** (8 a 15 minutos).
+6. En la pestaña **Outputs** abre **UrlDashboard** (con `http://`) y anota **NombreBucket**.
+7. En la página de inicio pulsa **Ingresar clave**, escribe tu clave y comprueba el acceso a S3. Debe decir *Accesible*.
 
 Se crea una instancia EC2, un bucket de S3 **propio** (el de tu plataforma semanal, con un nombre del tipo `centro-datos-bigdata-semanal-bucket-a1b2c3d4`), un grupo de seguridad y una IP elástica. Todo en tu cuenta. Los pasos detallados están en la guía *0 Despliegue* que entrega tu docente.
 
