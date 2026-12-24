@@ -25,7 +25,7 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 5. En la pestaña **Outputs** abre **UrlDashboard** (con `http://`) y anota **NombreBucket**.
 6. En la página de inicio pulsa **Ingresar clave**, escribe tu clave y comprueba el acceso a S3. Debe decir *Accesible*.
 
-Se crea una instancia EC2, un bucket de S3 **propio** (el de tu plataforma semanal), un grupo de seguridad y una IP elástica. Todo en tu cuenta. Los pasos detallados están en la guía *0 Despliegue* que entrega tu docente.
+Se crea una instancia EC2, un bucket de S3 **propio** (el de tu plataforma semanal, con un nombre del tipo `centro-datos-bigdata-semanal-bucket-a1b2c3d4`), un grupo de seguridad y una IP elástica. Todo en tu cuenta. Los pasos detallados están en la guía *0 Despliegue* que entrega tu docente.
 
 ## Cómo se usa
 **Procesamiento batch.** Entra a *Actividad procesamiento batch*. Revisa los últimos 10 registros, pulsa **Exportar todo el lote** y los archivos quedan en tu bucket, en `export_batch/`. También puedes agregar ventas o reseñas propias. Más abajo, en **Valores de control de tu entorno**, están las cifras que debes obtener en cada actividad con tus datos: úsalas para comprobar tu trabajo. Desde ahí sigues con las guías de la experiencia 2.

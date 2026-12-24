@@ -23,7 +23,7 @@ Al crearse, el entorno carga los datos del **último año cerrado** (enero a abr
 | Recurso | Para qué sirve |
 |---|---|
 | Instancia EC2 `centro-datos-semanal` | Ejecuta con Docker el generador de datos, la base y la aplicación |
-| Bucket de S3 | Tus exportaciones (`export_batch/`, `export_streaming/`) y tu data lake |
+| Bucket de S3 (`centro-datos-bigdata-semanal-bucket-…`) | Tus exportaciones (`export_batch/`, `export_streaming/`) y tu data lake |
 | Grupo de seguridad | Puertos 80 (Centro de datos), 8088 (Superset) y 22 (SSH) |
 | IP elástica | Mantiene la dirección aunque se reinicie la instancia |
 ## Si algo falla

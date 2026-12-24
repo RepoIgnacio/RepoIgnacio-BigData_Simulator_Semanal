@@ -63,6 +63,9 @@ Al levantar el entorno solo está habilitada la actividad batch. Streaming se de
 4. Si un estudiante reinicia el laboratorio (Reset), debe volver a escribir el código.
 Es un bloqueo pedagógico: el código de streaming está en el repositorio público. La frase de docentes no se comparte con los estudiantes ni se sube a GitHub.
 
+## Nombre del bucket
+El bucket se llama `centro-datos-bigdata-semanal-bucket-` seguido de 8 caracteres del identificador de la pila (por ejemplo `centro-datos-bigdata-semanal-bucket-f40763d0`). Los nombres de bucket son únicos en todo AWS: el sufijo evita choques entre estudiantes y al volver a crear la pila (el bucket anterior se conserva al eliminarla). El nombre exacto queda en la salida **NombreBucket**.
+
 ## Operación
 - Cada estudiante usa su propia cuenta del Learner Lab y su propio Centro de datos.
 - La IP elástica evita perder la dirección al reiniciar. Los contenedores arrancan solos al reanudar la instancia.

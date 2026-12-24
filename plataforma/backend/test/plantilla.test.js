@@ -30,3 +30,10 @@ test('AbrirSSH viene en si por defecto (para instalar Superset con EC2 Instance 
   const texto = fs.readFileSync(path.join(CARPETA, 'centro-datos-bigdata-semanal.yaml'), 'utf8');
   assert.match(texto, /  AbrirSSH:\n    Type: String\n    Default: 'si'/);
 });
+
+test('el bucket se llama centro-datos-bigdata-semanal-bucket- y un sufijo de la pila', () => {
+  const texto = fs.readFileSync(path.join(CARPETA, 'centro-datos-bigdata-semanal.yaml'), 'utf8');
+  assert.match(texto, /BucketName: !Join/);
+  assert.match(texto, /- - centro-datos-bigdata-semanal-bucket\n/);
+  assert.match(texto, /!Split \['\/', !Ref 'AWS::StackId'\]/);
+});

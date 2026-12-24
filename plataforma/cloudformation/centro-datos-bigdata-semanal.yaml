@@ -89,11 +89,17 @@ Conditions:
 Resources:
   # Se conserva al eliminar la pila: guarda las exportaciones de los estudiantes.
   # Para borrarlo despues, vacialo y eliminalo desde S3.
+  # Nombre fijo y reconocible, mas un sufijo de 8 caracteres tomado del identificador de la pila: los nombres de bucket
+  # son unicos en todo AWS, y asi no chocan entre estudiantes ni al volver a crear la pila.
   Bucket:
     Type: AWS::S3::Bucket
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
     Properties:
+      BucketName: !Join
+        - '-'
+        - - centro-datos-bigdata-semanal-bucket
+          - !Select [0, !Split ['-', !Select [2, !Split ['/', !Ref 'AWS::StackId']]]]
       Tags:
         - { Key: Plataforma, Value: semanal }
       PublicAccessBlockConfiguration:
