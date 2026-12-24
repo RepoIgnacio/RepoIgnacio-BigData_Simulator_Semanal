@@ -2,7 +2,7 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: >-
   Centro de datos Asignatura Big Data (BIY7131, Duoc UC), caso Cordillera Retail. Crea una instancia EC2 con Docker Compose
   (frontend, backend y PostgreSQL) y un bucket S3 con las carpetas export_batch/ y export_streaming/.
-  Diseñada para AWS Academy Learner Lab: usa la VPC por defecto, el perfil LabInstanceProfile y no crea roles IAM.
+  Disenada para AWS Academy Learner Lab: usa la VPC por defecto, el perfil LabInstanceProfile y no crea roles IAM.
 
 Metadata:
   AWS::CloudFormation::Interface:
@@ -11,7 +11,7 @@ Metadata:
         Parameters: [ClaveAcceso, RangoIPPermitido]
       - Label: { default: Instancia }
         Parameters: [TipoInstancia, UsarIPElastica, NombreParDeClaves, AbrirSSH]
-      - Label: { default: Aplicación }
+      - Label: { default: Aplicacion }
         Parameters: [FlujoKinesis, AnioDatos, RepositorioGit, RamaGit, CarpetaApp]
       - Label: { default: Avanzado }
         Parameters: [ImagenAmi]
@@ -23,28 +23,28 @@ Parameters:
     MinLength: 8
     MaxLength: 40
     AllowedPattern: '[A-Za-z0-9_.-]+'
-    ConstraintDescription: De 8 a 40 caracteres. Solo letras, números, punto, guion y guion bajo.
-    Description: Clave que pedirá el dashboard para crear, editar, eliminar o exportar datos. Anótala, no se puede recuperar desde la consola.
+    ConstraintDescription: De 8 a 40 caracteres. Solo letras, numeros, punto, guion y guion bajo.
+    Description: Clave que pedira el dashboard para crear, editar, eliminar o exportar datos. Anotala, no se puede recuperar desde la consola.
   RangoIPPermitido:
     Type: String
     Default: 0.0.0.0/0
     AllowedPattern: '(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})/(\d{1,2})'
     ConstraintDescription: Debe ser un rango CIDR, por ejemplo 0.0.0.0/0 o 200.1.2.3/32.
-    Description: Quién puede abrir el dashboard (puerto 80) y Superset (puerto 8088). 0.0.0.0/0 permite cualquier IP.
+    Description: Quien puede abrir el dashboard (puerto 80) y Superset (puerto 8088). 0.0.0.0/0 permite cualquier IP.
   TipoInstancia:
     Type: String
     Default: t3.large
     AllowedValues: [t3.medium, t3.large]
-    Description: t3.large (8 GB) se recomienda porque después desplegarás Superset en la misma instancia. El Learner Lab permite hasta tamaño large.
+    Description: t3.large (8 GB) se recomienda porque despues desplegaras Superset en la misma instancia. El Learner Lab permite hasta tamano large.
   UsarIPElastica:
     Type: String
     Default: 'si'
     AllowedValues: ['si', 'no']
-    Description: Con IP elástica la dirección del dashboard no cambia cuando el laboratorio detiene y reinicia la instancia.
+    Description: Con IP elastica la direccion del dashboard no cambia cuando el laboratorio detiene y reinicia la instancia.
   NombreParDeClaves:
     Type: String
     Default: ''
-    Description: Opcional. Nombre del par de claves para conectarte por SSH (en el Learner Lab, vockey). Déjalo vacío si no lo necesitas.
+    Description: Opcional. Nombre del par de claves para conectarte por SSH (en el Learner Lab, vockey). Dejalo vacio si no lo necesitas.
   AbrirSSH:
     Type: String
     Default: 'no'
@@ -54,23 +54,23 @@ Parameters:
     Type: String
     Default: retail-stream
     AllowedPattern: '[A-Za-z0-9_.-]{1,128}'
-    Description: Nombre del flujo de Kinesis Data Streams que crearás en la actividad de ingesta (streaming).
+    Description: Nombre del flujo de Kinesis Data Streams que crearas en la actividad de ingesta (streaming).
   RepositorioGit:
     Type: String
     Default: https://github.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal.git
     AllowedPattern: 'https://[A-Za-z0-9._/-]+\.git'
-    Description: Repositorio público con el código de la aplicación.
+    Description: Repositorio publico con el codigo de la aplicacion.
   AnioDatos:
     Type: String
     Default: auto
     AllowedPattern: 'auto|20[0-9]{2}'
-    ConstraintDescription: Escribe auto o un año de cuatro cifras, por ejemplo 2026.
-    Description: Año del histórico batch (enero a abril). Con auto se usa el último año cerrado, es decir el año anterior al de hoy. Déjalo en auto salvo que tu docente indique otro.
+    ConstraintDescription: Escribe auto o un ano de cuatro cifras, por ejemplo 2026.
+    Description: Ano del historico batch (enero a abril). Con auto se usa el ultimo ano cerrado, es decir el ano anterior al de hoy. Dejalo en auto salvo que tu docente indique otro.
   CarpetaApp:
     Type: String
     Default: plataforma
     AllowedPattern: '[A-Za-z0-9_.-]+'
-    Description: Carpeta del repositorio donde está la aplicación (docker-compose.yml).
+    Description: Carpeta del repositorio donde esta la aplicacion (docker-compose.yml).
   RamaGit:
     Type: String
     Default: main
@@ -79,7 +79,7 @@ Parameters:
   ImagenAmi:
     Type: 'AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>'
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
-    Description: Amazon Linux 2023 más reciente (se resuelve solo).
+    Description: Amazon Linux 2023 mas reciente (se resuelve solo).
 
 Conditions:
   ConIPElastica: !Equals [!Ref UsarIPElastica, 'si']
@@ -88,7 +88,7 @@ Conditions:
 
 Resources:
   # Se conserva al eliminar la pila: guarda las exportaciones de los estudiantes.
-  # Para borrarlo después, vacíalo y elimínalo desde S3.
+  # Para borrarlo despues, vacialo y eliminalo desde S3.
   Bucket:
     Type: AWS::S3::Bucket
     DeletionPolicy: Retain
@@ -106,7 +106,7 @@ Resources:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
 
-  # Sin VpcId: se crea en la VPC por defecto del laboratorio (subredes públicas).
+  # Sin VpcId: se crea en la VPC por defecto del laboratorio (subredes publicas).
   GrupoSeguridad:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -126,7 +126,7 @@ Resources:
       CidrIp: !Ref RangoIPPermitido
       Description: SSH
 
-  # El límite de saltos de metadatos en 2 permite que los contenedores obtengan las credenciales del rol.
+  # El limite de saltos de metadatos en 2 permite que los contenedores obtengan las credenciales del rol.
   PlantillaLanzamiento:
     Type: AWS::EC2::LaunchTemplate
     Properties:
@@ -179,7 +179,7 @@ Resources:
           git clone --depth 1 --branch ${RamaGit} ${RepositorioGit} /opt/centro-datos || fallo
           cd /opt/centro-datos/${CarpetaApp}
 
-          # Claves internas de la base (no las ve el estudiante). /dev/urandom no depende de ningún paquete.
+          # Claves internas de la base (no las ve el estudiante). /dev/urandom no depende de ningun paquete.
           aleatorio() { head -c 64 /dev/urandom | od -An -tx1 | tr -d " \n" | cut -c1-$1; }
           CLAVE_DB=$(aleatorio 32); CLAVE_RO=$(aleatorio 24)
           if [ -z "$CLAVE_DB" ] || [ -z "$CLAVE_RO" ]; then echo "No se pudieron generar las claves internas"; fallo; fi
@@ -225,17 +225,17 @@ Resources:
 
 Outputs:
   UrlDashboard:
-    Description: Abre esta dirección en el navegador. Es el Centro de datos Asignatura Big Data.
+    Description: Abre esta direccion en el navegador. Es el Centro de datos Asignatura Big Data.
     Value: !Sub
       - 'http://${Ip}'
       - Ip: !If [ConIPElastica, !Ref IPElastica, !GetAtt Instancia.PublicIp]
   UrlSuperset:
-    Description: Dirección que tendrá Superset cuando lo despliegues en la actividad de visualización.
+    Description: Direccion que tendra Superset cuando lo despliegues en la actividad de visualizacion.
     Value: !Sub
       - 'http://${Ip}:8088'
       - Ip: !If [ConIPElastica, !Ref IPElastica, !GetAtt Instancia.PublicIp]
   NombreBucket:
-    Description: Tu bucket de S3. Aquí quedan las exportaciones.
+    Description: Tu bucket de S3. Aqui quedan las exportaciones.
     Value: !Ref Bucket
   CarpetaExportBatch:
     Description: Destino de la actividad batch.
@@ -247,5 +247,5 @@ Outputs:
     Description: Instancia EC2 que ejecuta el centro de datos.
     Value: !Ref Instancia
   Region:
-    Description: Región en la que se creó todo.
+    Description: Region en la que se creo todo.
     Value: !Ref 'AWS::Region'

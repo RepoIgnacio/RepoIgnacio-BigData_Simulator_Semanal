@@ -1,7 +1,7 @@
 # Guía del estudiante: crear tu Centro de datos en AWS
 Con esta guía levantas, en unos 15 minutos, la aplicación que te entrega los datos de Cordillera Retail para las actividades batch y streaming. Se crea sola con CloudFormation en tu cuenta de AWS Academy Learner Lab. La versión con formato de las demás guías está en el documento *0_Despliegue_Centro_de_Datos*.
 ## Antes de empezar
-- Plantilla: `centro-datos-bigdata.yaml`. Descárgala de https://raw.githubusercontent.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal/main/plataforma/cloudformation/centro-datos-bigdata.yaml (clic derecho, *Guardar enlace como*) o pídela a tu docente.
+- Plantilla: `centro-datos-semanal.yaml`. Descárgala de https://raw.githubusercontent.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal/main/plataforma/cloudformation/centro-datos-semanal.yaml (clic derecho, *Guardar enlace como*) o pídela a tu docente.
 - Una clave de acceso que inventes: de 8 a 40 caracteres, solo letras, números, punto, guion y guion bajo. **Anótala.** No se puede recuperar.
 ## La clave de acceso
 Es una contraseña que inventas al crear la pila. Se pide para exportar a S3, agregar, editar o eliminar datos y controlar el simulador. No se pide para ver las páginas ni los últimos registros. La escribes con **Ingresar clave** en la página de inicio y vale mientras la pestaña siga abierta. Si la olvidas, hay que eliminar la pila y crearla de nuevo.
@@ -11,7 +11,7 @@ Al abrir el Centro de datos solo está habilitada la actividad batch. La de stre
 Una sola EC2 **t3.large** (2 vCPU, 8 GB, disco de 30 GB, Amazon Linux 2023). Ahí corren el generador de datos, la base, la aplicación y, más adelante, Superset. No cambies el tamaño.
 ## Paso a paso
 1. En AWS Academy abre **Learner Lab** → **Start Lab** y entra a la consola con la región **N. Virginia (us-east-1)**.
-2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → `centro-datos-bigdata.yaml`.
+2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → `centro-datos-semanal.yaml`.
 3. Nombre de la pila `centro-datos-semanal`. En **ClaveAcceso** escribe tu clave. En **AbrirSSH** elige **si** (lo necesitas para instalar Superset con EC2 Instance Connect). Deja lo demás igual.
 4. En *Stack failure options* elige **Preserve successfully provisioned resources**. No agregues roles. **Submit**.
 5. Espera **CREATE_COMPLETE** (8 a 15 minutos). En **Outputs** abre **UrlDashboard** (con `http://`).

@@ -1,0 +1,27 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+
+const CARPETA = path.join(__dirname, '..', '..', 'cloudformation');
+
+test('la plantilla de CloudFormation se llama centro-datos-semanal.yaml', () => {
+  const plantillas = fs.readdirSync(CARPETA).filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'));
+  assert.deepEqual(plantillas, ['centro-datos-semanal.yaml']);
+});
+
+test('la plantilla solo usa caracteres ASCII (la consola de CloudFormation muestra mal las tildes)', () => {
+  const bytes = fs.readFileSync(path.join(CARPETA, 'centro-datos-semanal.yaml'));
+  const malos = [];
+  bytes.toString('latin1').split('\n').forEach((linea, i) => {
+    if ([...linea].some((c) => c.charCodeAt(0) > 127)) malos.push(`línea ${i + 1}: ${linea.trim().slice(0, 60)}`);
+  });
+  assert.deepEqual(malos, []);
+});
+
+test('la plantilla no depende de openssl para las claves internas', () => {
+  const texto = fs.readFileSync(path.join(CARPETA, 'centro-datos-semanal.yaml'), 'utf8');
+  assert.ok(!/openssl rand/.test(texto));
+  assert.match(texto, /\/dev\/urandom/);
+});

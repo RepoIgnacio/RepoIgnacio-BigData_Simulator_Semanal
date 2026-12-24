@@ -14,12 +14,12 @@ Durante las actividades semanales trabajarás con un único caso, **Cordillera R
 
 ## Antes de empezar
 - Una cuenta de **AWS Academy Learner Lab** (cada estudiante usa la suya) y la región **N. Virginia (us-east-1)**.
-- La plantilla de CloudFormation de este repositorio: [`centro-datos-bigdata.yaml`](https://raw.githubusercontent.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal/main/plataforma/cloudformation/centro-datos-bigdata.yaml) (clic derecho, *Guardar enlace como*).
+- La plantilla de CloudFormation de este repositorio: [`centro-datos-semanal.yaml`](https://raw.githubusercontent.com/RepoIgnacio/RepoIgnacio-BigData_Simulator_Semanal/main/plataforma/cloudformation/centro-datos-semanal.yaml) (clic derecho, *Guardar enlace como*).
 - Una **clave de acceso** que inventas tú (de 8 a 40 caracteres). Anótala: no se puede recuperar.
 
 ## Primero: montar la plataforma
 1. En AWS Academy abre el **Learner Lab**, pulsa **Start Lab** y entra a la consola de AWS.
-2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → elige `centro-datos-bigdata.yaml`.
+2. **CloudFormation** → **Create stack** → **With new resources** → **Upload a template file** → elige `centro-datos-semanal.yaml`.
 3. Nombre de la pila: `centro-datos-semanal`. Escribe tu **ClaveAcceso**. En **AbrirSSH** elige `si`. Deja lo demás igual.
 4. Espera **CREATE_COMPLETE** (8 a 15 minutos).
 5. En la pestaña **Outputs** abre **UrlDashboard** (con `http://`) y anota **NombreBucket**.
