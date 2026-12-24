@@ -14,10 +14,10 @@ Los clientes contienen datos personales sintéticos (RUT, nombre, correo, teléf
 ## El año de los datos
 - **Automático.** Al crear el entorno, el generador toma el **último año cerrado**: el año anterior al de la fecha del servidor. Una instancia creada en 2027 trabaja con datos de 2026.
 - **Mismo año, mismos datos.** La semilla depende del año. El catálogo (productos, proveedores, tiendas y clientes) es siempre el mismo; cambian las ventas, el inventario y las reseñas.
-- **Lo que se indica al estudiante.** Las guías y la plantilla le piden dejar `AnioDatos` en `auto`, para que cargue los datos del año anterior al que cursa. Cada guía dice para qué edición se preparó (por ejemplo, «quienes cursan en 2027, con datos de 2026»).
+- **Lo que se indica al estudiante.** Las guías y la plantilla le piden dejar `AnioDatos` en `auto`, para que cargue los datos del año anterior al que cursa.
 - **Fijar un año.** La plantilla tiene el parámetro `AnioDatos` (`auto` por defecto). Con un año, por ejemplo `2025`, se repite ese histórico. En local, la variable `ANIO_DATOS` del `.env` hace lo mismo.
 - **Streaming** no depende del año: los eventos salen con la fecha real del momento.
-- La web muestra el año en la página batch, y las guías declaran con qué año se prepararon.
+- La web muestra el año en la página batch. Las guías no fijan ningún año: remiten a ese panel.
 
 ## Soluciones y valores de control
 Las cifras que el estudiante debe obtener (filas tras cada regla de limpieza, productos más y menos vendidos, quiebres, tamaños de archivo) **dependen del año**, así que no están escritas a mano:
@@ -30,15 +30,15 @@ docker compose exec backend cat /datos/docente/solucionario_resumen.md   # soluc
 docker compose exec backend cat /datos/controles.json                   # valores de control
 ```
 
-## Preparar las guías de un año nuevo
-Las guías en Word llevan las cifras del año con que se generan. Cuando cambia el año (por ejemplo, cada enero):
-1. Levanta la plataforma en tu equipo con los datos de ese año (`ANIO_DATOS` en `.env`, o déjalo vacío para el último año cerrado) y espera a que cargue.
-2. En la carpeta del generador de guías: `py obtener_controles.py` (descarga los valores de `http://localhost`).
-3. `py generar_guias.py` y `py exportar_codigo_fuente.py` regeneran las guías y el código fuente con ese año.
-4. Revisa que las guías digan el año correcto en la portada y publica la nueva versión en el AVA.
+## Guías permanentes
+Las guías no llevan años ni cifras que dependan de los datos, así que **sirven para cualquier año sin regenerarlas**:
+- Los archivos se nombran con **AAAA**, el año de los datos del estudiante (`ventas_AAAA-01.csv`). Los comandos usan la variable `ANIO=AAAA`.
+- Cada comprobación remite a un bloque del panel **Valores de control de tu entorno** por su número y nombre (por ejemplo, «bloque 3. Enero paso a paso»).
+- Una nota en cada guía explica que deben dejar `AnioDatos` en `auto`, que los datos batch son de enero a abril del año anterior al que cursan y que el streaming usa la fecha actual.
 
-Si un estudiante ve un año distinto al de su guía, no es un error: las guías avisan que debe usar los valores de su panel.
+Si se cambian los títulos o el orden de los bloques del panel (`frontend/public/js/batch.js`), hay que actualizar las guías. La prueba `panel_guias.test.js` avisa si se modifican.
 
+Para corregir, el docente puede ver las mismas cifras en el panel del entorno del estudiante o en `/datos/controles.json`.
 Si un estudiante usa *Agregar más datos* antes de exportar, los totales cambian (los registros agregados van a archivos aparte: `ventas_agregadas.csv`, `resenas_agregadas.jsonl`). Los valores de control se refieren a los archivos originales.
 ## Reglas de limpieza
 Ventas: V1 quitar repetidas; V2 quitar sin producto, cantidad o precio; V3 precio a entero sin `$` ni `.`; V4 cantidad mayor que cero; V5 quitar `SKU-9*`; V6 tienda `T01` a `T09`; V7 fecha `aaaa-mm-dd hh:mm:ss`. Inventario: quitar stock vacío o negativo, quitar `SKU-9*`, quitar repetidos por (fecha, tienda, producto) y llevar la fecha a ISO.
